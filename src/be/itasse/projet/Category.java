@@ -53,6 +53,12 @@ public abstract class Category implements Cleanable
 		}
 	}
 	
+	public boolean removeMember(Member r) 
+	{
+		if(members==null) {return false;}
+		else {return members.remove(r);}
+	}
+	
 	private void setCalendar(Calendar c) 
 	{
 		this.calendar = c;
@@ -80,6 +86,8 @@ public abstract class Category implements Cleanable
             calendar.clean();
             calendar = null;
         }
+    	
+    	//ajouter suppression dans db
     	
     }
 }

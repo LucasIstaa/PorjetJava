@@ -27,6 +27,12 @@ public class Calendar implements Cleanable
 		
 	}
 	
+	public boolean removeRide(Ride r) 
+	{
+		if(rides==null) {return false;}
+		else {return rides.remove(r);}
+	}
+	
 	public void setCategory(Category c) 
 	{
 		this.category = c;

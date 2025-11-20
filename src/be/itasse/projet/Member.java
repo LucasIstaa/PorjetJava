@@ -28,6 +28,12 @@ public class Member extends Person
 		}
 	}
 	
+	public boolean removeCategory(Category r) 
+	{
+		if(categories==null) {return false;}
+		else {return categories.remove(r);}
+	}
+	
 	public void addInscription(Inscription i) 
 	{
 		if(!inscriptions.contains(i)) 
@@ -36,9 +42,24 @@ public class Member extends Person
 		}
 	}
 	
+	public boolean removeInscription(Inscription r) 
+	{
+		if(inscriptions==null) {return false;}
+		else {return inscriptions.remove(r);}
+	}
+	
 	public void addBike(Bike b) 
 	{
-		bikes.add(b);
+		if(!bikes.contains(b)) 
+		{
+			bikes.add(b);
+		}
+	}
+	
+	public boolean removeBike(Bike r) 
+	{
+		if(bikes==null) {return false;}
+		else {return bikes.remove(r);}
 	}
 	
 	public void setVehicle(Vehicle v) 

@@ -80,6 +80,12 @@ public class Bike
 		}
 	}
 	
+	public boolean removeInscription(Inscription i) 
+	{
+		if(inscriptions==null) {return false;}
+		else {return inscriptions.remove(i);}
+	}
+	
 	public Bike(Category c,double weight, double length) 
 	{
 		setType(c);
