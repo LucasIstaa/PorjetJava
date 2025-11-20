@@ -1,28 +1,91 @@
 package be.itasse.projet;
 
+import java.util.Objects;
+
 public class Inscription 
 {
-	private boolean passenger;
-	private boolean bike;
+	private boolean isPassenger;
+	private boolean hasBike;
+	private Member member;
+	private Bike bikeUsed;
+	private Ride ride;
 	
-	public boolean getBike() 
+	public boolean getHasBike() 
 	{
-		return this.bike;
+		return this.hasBike;
 	}
 	
-	public boolean getPassenger() 
+	public boolean getIsPassenger() 
 	{
-		return this.passenger;
+		return this.isPassenger;
 	}
 	
-	public void setPassenger(boolean b) 
+	public Member getMember() 
 	{
-		this.passenger = b;
+		return this.member;
 	}
 	
-	public void setBike(boolean b) 
+	public Bike getBikeUsed() 
 	{
-		this.bike = b;
+		return this.bikeUsed;
 	}
+	
+	public Ride getRide() 
+	{
+		return this.ride;
+	}
+	
+	public void setMember(Member m) 
+	{
+		this.member = m;
+	}
+	
+	public void setIsPassenger(boolean b) 
+	{
+		this.isPassenger = b;
+	}
+	
+	public void setHasBike(boolean b) 
+	{
+		this.hasBike = b;
+	}
+	
+	public void setBikeUsed(Bike b) 
+	{
+		this.bikeUsed = b;
+		setHasBike(true);
+		b.addInscription(this);
+	}
+	
+	public void setRide(Ride r) 
+	{
+		this.ride = r;
+	}
+	
+	public Inscription(boolean p, boolean b, Ride r, Member m) 
+	{
+		setIsPassenger(p);
+		setHasBike(b);
+		setRide(r);
+		r.addInscription(this);
+		setMember(m);
+	}
+	
+	@Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Inscription i = (Inscription) o;
+        return Objects.equals(this.getMember(), i.getMember()) &&
+        		Objects.equals(this.getRide(), i.getRide());
+        		
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(member,ride);
+    }
+
+	
+	
 }

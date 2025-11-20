@@ -1,6 +1,7 @@
 package be.itasse.projet;
 
 import java.time.LocalDateTime;
+import java.util.*;
 
 public class Ride 
 {
@@ -9,6 +10,9 @@ public class Ride
 	public static final String startPlace = "Addresse de départ";
 	private LocalDateTime startDate;
 	private double fee;
+	private List<Vehicle> vehicles = new ArrayList<Vehicle>();
+	private List<Inscription> inscriptions = new ArrayList<Inscription>();
+	private Calendar calendar;
 	
 	public int getNum() 
 	{
@@ -23,6 +27,21 @@ public class Ride
 	public double getFee() 
 	{
 		return this.fee;
+	}
+	
+	public List<Vehicle> getVehicles()
+	{
+		return this.vehicles;
+	}
+	
+	public List<Inscription> getInscriptions()
+	{
+		return this.inscriptions;
+	}
+	
+	public Calendar getCalendar() 
+	{
+		return this.calendar;
 	}
 	
 	public void setStartDate(LocalDateTime d) 
@@ -44,4 +63,46 @@ public class Ride
 			this.fee = d;
 		}
 	}
+	
+	public void addVehicle(Vehicle v) 
+	{
+		if(!vehicles.contains(v)) 
+		{
+			vehicles.add(v);
+		}
+	}
+	
+	public void addInscription(Inscription i) 
+	{
+		if(!inscriptions.contains(i)) 
+		{
+			inscriptions.add(i);
+		}
+	}
+	
+	public void setCalendar(Calendar c) 
+	{
+		this.calendar = c;
+	}
+	
+	public Ride(LocalDateTime start, double f, Calendar c) 
+	{
+		setCalendar(c);
+		setStartDate(start);
+		setFee(f);
+	}
+	
+	@Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Ride r = (Ride) o;
+        return num == r.getNum();
+        		
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(num);
+    }
 }
