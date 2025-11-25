@@ -18,9 +18,9 @@ public class Manager extends Person
 		this.category = c;
 	}
 	
-	public Manager(String n, String f, String t, String p, Category c) 
+	public Manager(String n, String f, String t, String p,String un, Category c) 
 	{
-		super(n,f,t,p);
+		super(n,f,t,p,un);
 		setCategory(c);
 		c.setManager(this);
 	}

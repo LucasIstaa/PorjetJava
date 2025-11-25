@@ -14,6 +14,23 @@ public class PersonDAO extends DAO<Person>{
 	
 	@Override
 	public boolean create(Person obj) {
+		try 
+		{
+			ResultSet result  = this.connect.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY).executeQuery(
+					"SELECT username,password from Person where person_id=1");
+			
+				while(result.next()) 
+				{
+					System.out.println("test");
+					System.out.println(result.getString("username"));
+				}
+			
+		}
+		catch(SQLException e) 
+		{
+			e.printStackTrace();
+		}
+		
 		return false;
 	}
 
@@ -35,30 +52,49 @@ public class PersonDAO extends DAO<Person>{
 		return null;
 	}
 	
-	public void LogIn(String username, String password) 
+	public int LogIn(String username, String password) 
 	{
-		try 
-		{
-			ResultSet result  = this.connect.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY).executeQuery(
-					"SELECT username,password from Person where person_id=1");
+		String req = "SELECT username, password from Person where username=?";
+		
+		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
+			pst.setString(1, username);
+	
+			try (ResultSet rs = pst.executeQuery()) 
+	        {
+	            if (rs.next()) {
+	                
+	            	while(rs.next()) 
+	            	{
+	            		String pwd = rs.getString("password");
+	            		
+	            		if(password == pwd) 
+	            		{
+	            			//connection success
+	            			return 1;
+	            		}
+	            		else  
+	            		{
+	            			//mauvais pwd
+	            			return 0;
+	            		}
+	            		
+	            	}
+	            }
+	            else
+	            {
+	            	//account not found
+	            	return -1;
+	            }
+	        }
 			
-				while(result.next()) 
-				{
-					System.out.println("test");
-					System.out.println(result.getString("username"));
-				}
-			
-		}
+        }
 		catch(SQLException e) 
 		{
-			e.printStackTrace();
+			System.out.println("erreur dans sql Login");
 		}
 		
-	}
-	
-	public static void main(String[] args) {
-		PersonDAO pd = new PersonDAO(ProjetConnection.getInstance());
-		pd.LogIn("lulu", null);
+		return -1;
+		
 	}
 
 }

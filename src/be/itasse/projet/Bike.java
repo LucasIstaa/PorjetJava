@@ -108,4 +108,10 @@ public class Bike
     public int hashCode() {
         return Objects.hash(weight, length, type, owner);
     }
+    
+    @Override
+    public String toString() {
+    
+    	return "Weight : " + this.getWeight() + " Lenght : " + this.getLength() + " Category : " + this.getType();
+    }
 }

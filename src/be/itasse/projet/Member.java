@@ -2,6 +2,10 @@ package be.itasse.projet;
 
 import java.util.*;
 
+import be.itasse.projet.DAO.BikeDAO;
+import be.itasse.projet.DAO.MemberDAO;
+import be.itasse.projet.DAO.ProjetConnection;
+
 public class Member extends Person
 {
 	private double balance;
@@ -14,6 +18,17 @@ public class Member extends Person
 	public void setBalance(double b) 
 	{
 		this.balance = b;
+	}
+	
+	public void setId() 
+	{
+		super.setId(getId());
+	}
+	
+	public int getId() 
+	{
+		MemberDAO mb = new MemberDAO(ProjetConnection.getInstance());
+		return mb.getId(this);
 	}
 	
 	public void addCategory(Category c) 
@@ -93,6 +108,17 @@ public class Member extends Person
 		return this.vehicle;
 	}
 	
+
+	
+	public Member(String n, String f, String t,String p,String un, List<Category> c, Bike bi)
+	{
+		super(n,f,t,p,un);
+		setBalance(0);
+		for(Category ca : c) {addCategory(ca);}
+		addBike(bi);
+		bi.setOwner(this);
+	}
+	
 	@Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -106,14 +132,46 @@ public class Member extends Person
     public int hashCode() {
         return Objects.hash(this.getId());
     }
+    
+    @Override
+    public String toString() {
+    	return "Name : " + this.getName() + " FirstName : " + this.getFirstname() + " Phone : " + this.getTel() +
+				" Id : " + this.getId() + " password : " + this.getPassword() + " username : " + this.getUsername() + " balance :" + this.getBalance();
+    }
+    
+    public boolean CreateAccount(Member m) 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	boolean ok = md.create(m);
+    	boolean ok2 = false;
+    	BikeDAO bd = new BikeDAO(ProjetConnection.getInstance());
+    	for(Bike b : m.getBikes()) 
+    	{
+    		 ok2 = bd.create(b);
+    	}
+    	
+    	if(ok==true && ok2 ==true) 
+    	{
+    		return true;
+    	}
+    	return false;
+    }
 	
-	public Member(String n, String f, String t,String p, double b, Category c, Bike bi)
-	{
-		super(n,f,t,p);
-		setBalance(b);
-		addCategory(c);
-		addBike(bi);
-		bi.setOwner(this);
-	}
-	
+    public boolean AccountExist() 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	if(md.getId(this) != -1) 
+    	{
+    		return true;
+    	}
+    	return false;
+    }
+    
+    public boolean UsernameExist(Member m) 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.UsernameExist(m);
+    	
+    }
+    
 }
