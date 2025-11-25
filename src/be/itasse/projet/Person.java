@@ -8,6 +8,12 @@ public abstract class Person
 	private int id;
 	private String password;
 	static private int PersonCounter = 0;
+	private String username;
+	
+	public String getUsername() 
+	{
+		return this.username;
+	}
 	
 	public String getName() 
 	{
@@ -52,6 +58,11 @@ public abstract class Person
 	public void setPassword(String n) 
 	{
 		this.password = n;
+	}
+	
+	public void setUsername(String n) 
+	{
+		this.username = n;
 	}
 	
 	public Person(String n, String f, String t, String p) 
