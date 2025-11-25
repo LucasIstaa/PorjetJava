@@ -73,6 +73,12 @@ public class Vehicle
 		}
 	}
 	
+	public boolean removePassenger(Member r) 
+	{
+		if(passengers==null) {return false;}
+		else {return passengers.remove(r);}
+	}
+	
 	public void addBike(Bike b) 
 	{
 		if(!bikes.contains(b) && bikes.size() <= bikeSpotNumber ) 
@@ -82,12 +88,24 @@ public class Vehicle
 		}
 	}
 	
+	public boolean removeBike(Bike r) 
+	{
+		if(bikes==null) {return false;}
+		else {return bikes.remove(r);}
+	}
+	
 	public void addRide(Ride r) 
 	{
 		if(!rides.contains(r)) 
 		{
 			rides.add(r);
 		}
+	}
+	
+	public boolean removeRide(Ride r) 
+	{
+		if(rides==null) {return false;}
+		else {return rides.remove(r);}
 	}
 	
 	public Vehicle(Member driver, int nseats, int nbikes, Ride r) 

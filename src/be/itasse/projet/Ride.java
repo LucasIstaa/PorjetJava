@@ -72,12 +72,24 @@ public class Ride
 		}
 	}
 	
+	public boolean removeVehicle(Vehicle r) 
+	{
+		if(vehicles==null) {return false;}
+		else {return vehicles.remove(r);}
+	}
+	
 	public void addInscription(Inscription i) 
 	{
 		if(!inscriptions.contains(i)) 
 		{
 			inscriptions.add(i);
 		}
+	}
+	
+	public boolean removeInscription(Inscription r) 
+	{
+		if(inscriptions==null) {return false;}
+		else {return inscriptions.remove(r);}
 	}
 	
 	public void setCalendar(Calendar c) 
