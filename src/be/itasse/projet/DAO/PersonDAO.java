@@ -120,7 +120,7 @@ public class PersonDAO extends DAO<Person>{
 	                    }
 	                }
 	                
-	                Bike b = null;
+	                List<Bike> bikes = new ArrayList<Bike>();
 	                String req3 = "SELECT weight, length, type FROM Bike WHERE person_id=?";
 	                
 	                try (PreparedStatement pst3 = this.connect.prepareStatement(req3)) 
@@ -129,16 +129,16 @@ public class PersonDAO extends DAO<Person>{
 
 	                    try (ResultSet rs3 = pst3.executeQuery()) 
 	                    {
-	                        if (rs3.next()) 
+	                        while (rs3.next()) 
 	                        {
 	                        	System.out.println();
 	                            Category ca = getCategoryFromType(rs3.getString("type"));
-	                            b = new Bike(ca, rs3.getDouble("weight"), rs3.getDouble("length"));
+	                            bikes.add( new Bike(ca, rs3.getDouble("weight"), rs3.getDouble("length")));
 	                        }
 	                    }
 	                }
 
-	                return new Member(name, firstname, tel, pwd, un, balance, categories, b);
+	                return new Member(name, firstname, tel, pwd, un, balance, categories, bikes);
 	            }
 	        }
 	    }

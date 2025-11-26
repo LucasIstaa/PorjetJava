@@ -109,7 +109,7 @@ public class Bike
         return Double.compare(weight, b.getWeight()) == 0 &&
         		Double.compare(length, b.getLength()) == 0 &&
         		Objects.equals(type, b.getType()) &&
-        		Objects.equals(owner, b.getOwner());
+        		Objects.equals(owner.getId(), b.getOwner().getId());
     }
 
     @Override
@@ -121,6 +121,12 @@ public class Bike
     public String toString() {
     
     	return "Weight : " + this.getWeight() + " Lenght : " + this.getLength() + " Category : " + this.getType();
+    }
+    
+    public boolean CreateBike() 
+    {
+    	BikeDAO bd = new BikeDAO(ProjetConnection.getInstance());
+    	return bd.create(this);
     }
     
 }

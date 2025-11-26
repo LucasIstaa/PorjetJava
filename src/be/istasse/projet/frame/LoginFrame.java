@@ -94,8 +94,8 @@ public class LoginFrame extends JFrame {
         			case 1:
         				Person p = Person.CreatePerson(username);
         				dispose();
-        				Dashboard dash = new Dashboard(p);
-        				dash.setVisible(true);
+        				Dashboard dash = new Dashboard();
+        				dash.open(p);
         				break;
         			case 0:
         				JOptionPane.showMessageDialog(null, "Wrong password");
