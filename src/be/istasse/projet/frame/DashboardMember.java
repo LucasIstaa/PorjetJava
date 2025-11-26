@@ -1,0 +1,62 @@
+package be.istasse.projet.frame;
+
+import java.awt.EventQueue;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import be.itasse.projet.Member;
+
+public class DashboardMember extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+
+    public DashboardMember(Member user) {
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 500, 400);
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+
+        JButton btnAddBike = new JButton("Add Bike");
+        btnAddBike.setBounds(150, 50, 200, 30);
+        contentPane.add(btnAddBike);
+
+
+        JButton btnAddVehicle = new JButton("Add Vehicle");
+        btnAddVehicle.setBounds(150, 100, 200, 30);
+        contentPane.add(btnAddVehicle);
+
+
+        JButton btnSeeRide = new JButton("See Upcoming Ride");
+        btnSeeRide.setBounds(150, 150, 200, 30);
+        contentPane.add(btnSeeRide);
+
+
+        JButton btnAddBalance = new JButton("Add to Balance");
+        btnAddBalance.setBounds(150, 200, 200, 30);
+        contentPane.add(btnAddBalance);
+
+
+        JButton btnManageInscriptions = new JButton("Manage Inscriptions");
+        btnManageInscriptions.setBounds(150, 250, 200, 30);
+        contentPane.add(btnManageInscriptions);
+        
+        btnAddBike.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		AddBikeFrame abf = new AddBikeFrame(user);
+        		abf.setVisible(true);
+        		dispose();
+        		
+        	}});
+    }
+
+    
+}

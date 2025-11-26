@@ -2,6 +2,7 @@ package be.itasse.projet.DAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import be.itasse.projet.*;
@@ -14,6 +15,8 @@ public class BikeDAO extends DAO<Bike> {
 
 	@Override
 	public boolean create(Bike obj) {
+		
+		if(Exist(obj) != true) {
 		String req = "INSERT INTO Bike(weight,length,person_id,type) VALUES (?,?,?,?)";
 		
 		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
@@ -40,6 +43,8 @@ public class BikeDAO extends DAO<Bike> {
 		}
 		
 		return false;
+		}
+		return false;
 	}
 
 	@Override
@@ -58,6 +63,36 @@ public class BikeDAO extends DAO<Bike> {
 	public Bike find(int id) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+	
+	public boolean Exist(Bike b) 
+	{
+		String req = "SELECT * from bike where weight = ? and length =? and type=? and person_id=?";
+		
+		try (PreparedStatement pst = this.connect.prepareStatement(req)) 
+	    {
+	        pst.setDouble(1, b.getWeight());
+	        pst.setDouble(2, b.getLength());
+	        pst.setString(3, b.getType());
+	        pst.setInt(4, b.getOwner().getId());
+	        
+	        try (ResultSet rs = pst.executeQuery()) 
+	        {
+	        	if(rs.next()) 
+	        	{
+	        		return true;
+	        	}
+	        }
+	        catch(SQLException e) 
+	        {
+	        	System.out.println("Erreur dans Exist bikedao");
+	        }
+	   }
+		catch(SQLException ex) 
+		{
+			System.out.println("Erreur dans Exist bikedao");
+		}
+		return false;
 	}
 
 }

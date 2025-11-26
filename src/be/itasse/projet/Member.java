@@ -63,12 +63,14 @@ public class Member extends Person
 		else {return inscriptions.remove(r);}
 	}
 	
-	public void addBike(Bike b) 
+	public boolean addBike(Bike b) 
 	{
 		if(!bikes.contains(b)) 
 		{
 			bikes.add(b);
+			return true;
 		}
+		return false;
 	}
 	
 	public boolean removeBike(Bike r) 
@@ -110,23 +112,28 @@ public class Member extends Person
 	
 
 	
-	public Member(String n, String f, String t,String p,String un, double balance,List<Category> c, Bike bi)
+	public Member(String n, String f, String t,String p,String un, double balance,List<Category> c, List<Bike> bi)
 	{
 		super(n,f,t,p,un);
 		setBalance(balance);
 		for(Category ca : c) {addCategory(ca);}
-		addBike(bi);
-		bi.setOwner(this);
+		for(Bike b : bi) 
+		{
+			this.addBike(b);
+			b.setOwner(this);
+		}
 		this.setIsManager(false);
 		this.setIsTreasurer(false);
 	}
 	
+	
+	//Account creation constructor
 	public Member(String n, String f, String t,String p,String un,List<Category> c, Bike bi)
 	{
 		super(n,f,t,p,un);
 		setBalance(0);
 		for(Category ca : c) {addCategory(ca);}
-		addBike(bi);
+		this.addBike(bi);
 		bi.setOwner(this);
 		this.setIsManager(false);
 		this.setIsTreasurer(false);
