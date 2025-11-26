@@ -14,13 +14,14 @@ public class BikeDAO extends DAO<Bike> {
 
 	@Override
 	public boolean create(Bike obj) {
-		String req = "INSERT INTO Bike(weight,length,person_id) VALUES (?,?,?)";
+		String req = "INSERT INTO Bike(weight,length,person_id,type) VALUES (?,?,?,?)";
 		
 		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
 			Member m = obj.getOwner();
 			pst.setDouble(1, obj.getWeight());
 			pst.setDouble(2, obj.getLength());
 			pst.setInt(3, m.getId());
+			pst.setString(4, obj.getType());
 			
 			int rows = pst.executeUpdate();
 			

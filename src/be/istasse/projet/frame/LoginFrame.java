@@ -10,6 +10,7 @@ import be.itasse.projet.DAO.PersonDAO;
 import be.itasse.projet.DAO.ProjetConnection;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.JButton;
@@ -25,22 +26,6 @@ public class LoginFrame extends JFrame {
     private JPanel contentPane;
     private JTextField txtUsername;
     private JPasswordField txtPassword;
-
-    /**
-     * Launch the application.
-     */
-    public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                try {
-                    LoginFrame frame = new LoginFrame();
-                    frame.setVisible(true);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-    }
 
     /**
      * Create the frame.
@@ -101,7 +86,24 @@ public class LoginFrame extends JFrame {
         		String username = txtUsername.getText();
         		String pwd =new String( txtPassword.getPassword());
         		
-        		Person p = new Person();
+        		switch(Person.LogIn(username, pwd)) 
+        		{
+        			case -1:
+        				JOptionPane.showMessageDialog(null, "No account was foud for this username");
+        				break;
+        			case 1:
+        				Person p = Person.CreatePerson(username);
+        				dispose();
+        				Dashboard dash = new Dashboard(p);
+        				dash.setVisible(true);
+        				break;
+        			case 0:
+        				JOptionPane.showMessageDialog(null, "Wrong password");
+        				break;
+        				default:
+        					System.out.println("Erreur dans Login frame switch");
+        					break;
+        		}
         		
         	}
         

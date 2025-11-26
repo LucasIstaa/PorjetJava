@@ -11,6 +11,18 @@ public abstract class Person
 	private int id;
 	private String password;
 	private String username;
+	private boolean is_manager;
+	private boolean is_treasurer;
+	
+	public boolean getIsManager() 
+	{
+		return this.is_manager;
+	}
+	
+	public boolean getIsTreasurer() 
+	{
+		return this.is_treasurer;
+	}
 	
 	public String getUsername() 
 	{
@@ -67,6 +79,16 @@ public abstract class Person
 		this.username = n;
 	}
 	
+	public void setIsManager(boolean b) 
+	{
+		this.is_manager = b;
+	}
+	
+	public void setIsTreasurer(boolean b) 
+	{
+		this.is_treasurer = b;
+	}
+	
 	public void setId(int i) 
 	{
 		if(i>0) 
@@ -118,6 +140,13 @@ public abstract class Person
 	{
 		PersonDAO pdao = new PersonDAO(ProjetConnection.getInstance());
 		return pdao.LogIn(un, pwd);
+	}
+	
+	public static Person CreatePerson(String username) 
+	{
+		PersonDAO pd = new PersonDAO(ProjetConnection.getInstance());
+		return pd.CreatePerson(username);
+		
 	}
 
 }

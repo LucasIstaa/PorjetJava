@@ -4,6 +4,9 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import org.apache.commons.logging.Log;
+
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import java.awt.Font;
@@ -83,7 +86,9 @@ public class IndexFrame extends JFrame {
         
         btnLogin.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
-        		
+        		dispose();
+        		LoginFrame lf = new LoginFrame();
+        		lf.setVisible(true);
         		
         	}});
     }

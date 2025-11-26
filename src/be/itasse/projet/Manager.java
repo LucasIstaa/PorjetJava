@@ -23,6 +23,8 @@ public class Manager extends Person
 		super(n,f,t,p,un);
 		setCategory(c);
 		c.setManager(this);
+		this.setIsManager(true);
+		this.setIsTreasurer(false);
 	}
 	
 
@@ -39,4 +41,10 @@ public class Manager extends Person
     public int hashCode() {
         return Objects.hash(this.getId());
     }
+    
+    @Override
+	public String toString() {
+		return "Name : " + this.getName() + " FirstName : " + this.getFirstname() + " Phone : " + this.getTel() +
+				" Id : " + this.getId() + " password : " + this.getPassword() + " username : " + this.getUsername() +  " Category : " + this.getCategory().toString();
+	}
 }

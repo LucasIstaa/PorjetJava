@@ -1,8 +1,10 @@
 package be.itasse.projet.DAO;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
-import be.itasse.projet.Person;
+import be.itasse.projet.*;
 
 public class PersonDAO extends DAO<Person>{
 	
@@ -11,6 +13,144 @@ public class PersonDAO extends DAO<Person>{
 	{
 		super(conn);
 	}
+	
+	public Category getCategoryFromType(String t) 
+	{
+		Calendar cal = new Calendar();
+		
+		switch(t) 
+		{
+			case "RoadBike":
+				return new RoadBike(cal);
+			case "Downhill":
+				return new Downhill(cal);
+			case "Trial":
+				return new Trial(cal);
+			case "Cross":
+				return new Cross(cal);
+				
+		}
+		System.out.println("Erreur dans getCategoryFromType");
+		return null;
+	}
+	
+	public Person CreatePerson(String username) 
+	{
+	    String req = "SELECT person_id,name,firstname,tel,password,username,is_manager,is_treasurer,balance,num "
+	               + "FROM Person WHERE username=?";
+
+	    try (PreparedStatement pst = this.connect.prepareStatement(req)) 
+	    {
+	        pst.setString(1, username);
+
+	        try (ResultSet rs = pst.executeQuery()) 
+	        {
+	            if (!rs.next())
+	                return null;
+
+	            int person_id = rs.getInt("person_id");
+	            String name = rs.getString("name");
+	            String firstname = rs.getString("firstname");
+	            String tel = rs.getString("tel");
+	            String pwd = rs.getString("password");
+	            String un = rs.getString("username");
+	            boolean isManager = rs.getBoolean("is_manager");
+	            boolean isTreasurer = rs.getBoolean("is_treasurer");
+	            double balance = rs.getDouble("balance");
+	            int num = rs.getInt("num");
+
+	            Calendar cal = new Calendar();
+	            Category c = null;
+
+	            if (isManager)
+	            {
+	                String req2 = "SELECT type FROM Category WHERE num=?";
+	                try (PreparedStatement pst2 = this.connect.prepareStatement(req2)) 
+	                {
+	                    pst2.setInt(1, num);
+
+	                    try (ResultSet rs2 = pst2.executeQuery()) 
+	                    {
+	                        if (rs2.next()) {
+	                            c = getCategoryFromType(rs2.getString("type"));
+	                        }
+	                    }
+	                }
+
+	                return new Manager(name, firstname, tel, pwd, un, c);
+	            }
+	            else if (isTreasurer)
+	            {
+	                return new Treasurer(name, firstname, tel, pwd, un);
+	            }
+	            else
+	            {
+	                List<Category> categories = new ArrayList<>();
+
+	                String req2 = "SELECT num FROM Membre_categorie WHERE person_id=?";
+	                try (PreparedStatement pst2 = this.connect.prepareStatement(req2)) 
+	                {
+	                    pst2.setInt(1, person_id);
+
+	                    try (ResultSet rs2 = pst2.executeQuery()) 
+	                    {
+	                        while (rs2.next()) 
+	                        {
+	                            int number = rs2.getInt("num");
+
+	                            switch (number) 
+	                            {
+	                                case 1: 
+	                                	categories.add(new RoadBike(cal)); 
+	                                break;
+	                                
+	                                case 2: 
+	                                	categories.add(new Trial(cal));
+	                                	break;
+	                                	
+	                                case 3: 
+	                                	categories.add(new Cross(cal)); 
+	                                	break;
+	                                	
+	                                case 4: 
+	                                	categories.add(new Downhill(cal)); 
+	                                	break;
+	                            }
+	                        }
+	                    }
+	                }
+	                
+	                Bike b = null;
+	                String req3 = "SELECT weight, length, type FROM Bike WHERE person_id=?";
+	                
+	                try (PreparedStatement pst3 = this.connect.prepareStatement(req3)) 
+	                {
+	                    pst3.setInt(1, person_id);
+
+	                    try (ResultSet rs3 = pst3.executeQuery()) 
+	                    {
+	                        if (rs3.next()) 
+	                        {
+	                        	System.out.println();
+	                            Category ca = getCategoryFromType(rs3.getString("type"));
+	                            b = new Bike(ca, rs3.getDouble("weight"), rs3.getDouble("length"));
+	                        }
+	                    }
+	                }
+
+	                return new Member(name, firstname, tel, pwd, un, balance, categories, b);
+	            }
+	        }
+	    }
+	    catch (SQLException e) 
+	    {
+	        System.out.println("erreur dans CreatePerson");
+	        e.printStackTrace();
+	    }
+
+	    return null;
+	}
+
 	
 	@Override
 	public boolean create(Person obj) {
@@ -55,19 +195,17 @@ public class PersonDAO extends DAO<Person>{
 	public int LogIn(String username, String password) 
 	{
 		String req = "SELECT username, password from Person where username=?";
-		
+
 		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
 			pst.setString(1, username);
-	
+			
 			try (ResultSet rs = pst.executeQuery()) 
 	        {
 	            if (rs.next()) {
-	                
-	            	while(rs.next()) 
-	            	{
+	              
 	            		String pwd = rs.getString("password");
 	            		
-	            		if(password == pwd) 
+	            		if(password.equals(pwd)) 
 	            		{
 	            			//connection success
 	            			return 1;
@@ -78,7 +216,7 @@ public class PersonDAO extends DAO<Person>{
 	            			return 0;
 	            		}
 	            		
-	            	}
+	            	
 	            }
 	            else
 	            {

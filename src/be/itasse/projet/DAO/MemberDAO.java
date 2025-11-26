@@ -5,10 +5,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import be.itasse.projet.Category;
+import be.itasse.projet.*;
 import be.itasse.projet.Member;
 
 public class MemberDAO extends DAO<Member> {
 
+	
 	@Override
 	public boolean create(Member obj) {
 		String req = "INSERT INTO Person(name, firstname, tel, password, username, is_manager, is_treasurer, balance) "
@@ -108,6 +111,59 @@ public class MemberDAO extends DAO<Member> {
 		}
 		
 		return false;
+	}
+	
+	public boolean RegisterCategory(Member m) 
+	{
+		String req = "Insert into Membre_categorie(person_id,num) VALUES(?,?)";
+		int i = 0;
+		int Catn = m.getCategories().size();
+		int rows = 0;
+		
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.setInt(1, m.getId());
+			
+			for(Category c : m.getCategories()) 
+			{
+				int num = getNumFromClass(c);
+				
+				if(num == -1) 
+				{
+					
+					System.out.println("Erreur dans getNumFromClasse");
+					return false;
+				}
+				
+				pst.setInt(2, num);
+				rows = pst.executeUpdate();
+				
+				if(rows==1) 
+				{
+					i++;
+				}
+				else 
+				{
+					return false;
+				}
+			}
+			
+			return i==Catn;
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("Erreur dans RegisterCategory MemberDAO");
+		}
+		return false;
+	}
+	
+	public int getNumFromClass(Category c) 
+	{
+		if(c instanceof RoadBike) {return 1;}
+		if(c instanceof Trial) {return 2;}
+		if(c instanceof Cross) {return 3;}
+		if(c instanceof Downhill) {return 4;}
+		return -1;
 	}
 	
 	public MemberDAO(Connection conn) 

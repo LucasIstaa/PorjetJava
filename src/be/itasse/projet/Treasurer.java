@@ -7,6 +7,8 @@ public class Treasurer extends Person
 	public Treasurer(String n, String f, String t,String p,String un) 
 	{
 		super(n,f,t,p,un);
+		this.setIsManager(false);
+		this.setIsTreasurer(true);
 	}
 	
 	@Override

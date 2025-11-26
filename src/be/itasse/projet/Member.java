@@ -110,13 +110,26 @@ public class Member extends Person
 	
 
 	
-	public Member(String n, String f, String t,String p,String un, List<Category> c, Bike bi)
+	public Member(String n, String f, String t,String p,String un, double balance,List<Category> c, Bike bi)
+	{
+		super(n,f,t,p,un);
+		setBalance(balance);
+		for(Category ca : c) {addCategory(ca);}
+		addBike(bi);
+		bi.setOwner(this);
+		this.setIsManager(false);
+		this.setIsTreasurer(false);
+	}
+	
+	public Member(String n, String f, String t,String p,String un,List<Category> c, Bike bi)
 	{
 		super(n,f,t,p,un);
 		setBalance(0);
 		for(Category ca : c) {addCategory(ca);}
 		addBike(bi);
 		bi.setOwner(this);
+		this.setIsManager(false);
+		this.setIsTreasurer(false);
 	}
 	
 	@Override
@@ -144,13 +157,16 @@ public class Member extends Person
     	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
     	boolean ok = md.create(m);
     	boolean ok2 = false;
+    	boolean ok3 = false;
     	BikeDAO bd = new BikeDAO(ProjetConnection.getInstance());
     	for(Bike b : m.getBikes()) 
     	{
     		 ok2 = bd.create(b);
     	}
     	
-    	if(ok==true && ok2 ==true) 
+    	ok3 = md.RegisterCategory(m);
+    	
+    	if(ok==true && ok2 ==true && ok3) 
     	{
     		return true;
     	}
@@ -172,6 +188,12 @@ public class Member extends Person
     	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
     	return md.UsernameExist(m);
     	
+    }
+    
+    public boolean RegisterCategory() 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.RegisterCategory(this);
     }
     
 }
