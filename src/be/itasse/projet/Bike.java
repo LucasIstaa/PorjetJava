@@ -2,6 +2,9 @@ package be.itasse.projet;
 
 import java.util.*;
 
+import be.itasse.projet.DAO.BikeDAO;
+import be.itasse.projet.DAO.ProjetConnection;
+
 public class Bike 
 {
 	private double weight;
@@ -21,9 +24,14 @@ public class Bike
 		return this.length;
 	}
 	
-	public Category getType() 
+	public String getType() 
 	{
-		return this.type;
+		if (this.type instanceof Cross) return "Cross";
+	    if (this.type instanceof Downhill) return "Downhill";
+	    if (this.type instanceof Trial) return "Trial";
+	    if (this.type instanceof RoadBike) return "RoadBike";
+
+	    return "Unknown";
 	}
 	
 	public Member getOwner() 
@@ -108,4 +116,11 @@ public class Bike
     public int hashCode() {
         return Objects.hash(weight, length, type, owner);
     }
+    
+    @Override
+    public String toString() {
+    
+    	return "Weight : " + this.getWeight() + " Lenght : " + this.getLength() + " Category : " + this.getType();
+    }
+    
 }

@@ -1,5 +1,8 @@
 package be.itasse.projet;
 
+import be.itasse.projet.DAO.PersonDAO;
+import be.itasse.projet.DAO.ProjetConnection;
+
 public abstract class Person 
 {
 	private String name;
@@ -7,8 +10,19 @@ public abstract class Person
 	private String tel;
 	private int id;
 	private String password;
-	static private int PersonCounter = 0;
 	private String username;
+	private boolean is_manager;
+	private boolean is_treasurer;
+	
+	public boolean getIsManager() 
+	{
+		return this.is_manager;
+	}
+	
+	public boolean getIsTreasurer() 
+	{
+		return this.is_treasurer;
+	}
 	
 	public String getUsername() 
 	{
@@ -65,14 +79,74 @@ public abstract class Person
 		this.username = n;
 	}
 	
-	public Person(String n, String f, String t, String p) 
+	public void setIsManager(boolean b) 
 	{
-		PersonCounter++;
+		this.is_manager = b;
+	}
+	
+	public void setIsTreasurer(boolean b) 
+	{
+		this.is_treasurer = b;
+	}
+	
+	public void setId(int i) 
+	{
+		if(i>0) 
+		{
+			this.id = i;
+		}
+		else 
+		{
+			System.out.println("Erreur person_id");
+		}
+	}
+	
+	public Person(String n, String f, String t, String p, String un) 
+	{
 		setName(n);
 		setFirstname(f);
 		setTel(t);
 		setPassword(p);
-		this.id = PersonCounter;
+		setUsername(un);
+	}
+	
+	public Person() 
+	{
+		
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+	    if (this == obj) return true;
+	    if (obj == null) return false;
+	    if (this.getClass() != obj.getClass()) return false;
+
+	    Person other = (Person) obj;
+	    return this.id == other.id;
+	}
+
+	@Override
+	public int hashCode() {
+	    return Integer.hashCode(id);
+	}
+	
+	@Override
+	public String toString() {
+		return "Name : " + this.getName() + " FirstName : " + this.getFirstname() + " Phone : " + this.getTel() +
+				" Id : " + this.getId() + " password : " + this.getPassword() + " username : " + this.getUsername();
+	}
+	
+	public static int LogIn(String un, String pwd) 
+	{
+		PersonDAO pdao = new PersonDAO(ProjetConnection.getInstance());
+		return pdao.LogIn(un, pwd);
+	}
+	
+	public static Person CreatePerson(String username) 
+	{
+		PersonDAO pd = new PersonDAO(ProjetConnection.getInstance());
+		return pd.CreatePerson(username);
+		
 	}
 
 }

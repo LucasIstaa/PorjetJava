@@ -5,7 +5,6 @@ import java.util.*;
 
 public class Ride 
 {
-	private static int RideCounter = 0;
 	private int num;
 	public static final String startPlace = "Addresse de départ";
 	private LocalDateTime startDate;

@@ -3,9 +3,11 @@ package be.itasse.projet;
 import java.lang.ref.Cleaner.Cleanable;
 import java.util.*;
 
+import be.itasse.projet.DAO.CategoryDAO;
+import be.itasse.projet.DAO.ProjetConnection;
+
 public abstract class Category implements Cleanable
 {
-	static private int CategoryCounter = 0;
 	private int num;
 	private Manager manager;
 	private List<Member> members = new ArrayList<Member>();
@@ -13,10 +15,28 @@ public abstract class Category implements Cleanable
 	
 	public Category(Calendar c) 
 	{
-		CategoryCounter++;
-		this.num = CategoryCounter;
+		
+		 if (this instanceof Cross) {
+			 this.num = getDataBaseNum("Cross");
+		    }
+		    else if (this instanceof Downhill) {
+		    	this.num = getDataBaseNum("Downhill");
+		    }
+		    else if (this instanceof Trial) {
+		    	this.num = getDataBaseNum("Trial");
+		    }
+		    else if (this instanceof RoadBike) {
+		    	this.num =  getDataBaseNum("RoadBike");
+		    }
+		 
 		setCalendar(c);
 		c.setCategory(this);
+	}
+	
+	public int getDataBaseNum(String type) 
+	{
+		CategoryDAO cd = new CategoryDAO(ProjetConnection.getInstance());
+		return cd.getNum(type);
 	}
 	
 	public int getNum() 
@@ -64,7 +84,10 @@ public abstract class Category implements Cleanable
 		this.calendar = c;
 	}
 	
-	
+	@Override
+	public String toString() {
+		return "Num : " + this.getNum() + " Type : " + this.getClass();
+	}
 	
 	@Override
     public boolean equals(Object o) {
@@ -90,4 +113,5 @@ public abstract class Category implements Cleanable
     	//ajouter suppression dans db
     	
     }
+    
 }

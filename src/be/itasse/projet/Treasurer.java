@@ -4,9 +4,11 @@ import java.util.Objects;
 
 public class Treasurer extends Person 
 {
-	public Treasurer(String n, String f, String t,String p) 
+	public Treasurer(String n, String f, String t,String p,String un) 
 	{
-		super(n,f,t,p);
+		super(n,f,t,p,un);
+		this.setIsManager(false);
+		this.setIsTreasurer(true);
 	}
 	
 	@Override
