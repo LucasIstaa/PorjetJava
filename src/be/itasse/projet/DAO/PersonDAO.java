@@ -137,6 +137,7 @@ public class PersonDAO extends DAO<Person>{
 	                        }
 	                    }
 	                }
+	                
 
 	                return new Member(name, firstname, tel, pwd, un, balance, categories, bikes);
 	            }
@@ -233,6 +234,29 @@ public class PersonDAO extends DAO<Person>{
 		
 		return -1;
 		
+	}
+	
+	public int getId(Person obj) 
+	{
+		String req = "SELECT person_id from Person where name=? and firstname=?";
+		
+		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
+			pst.setString(1, obj.getName());
+			pst.setString(2, obj.getFirstname());
+			
+			try (ResultSet rs = pst.executeQuery()) 
+	        {
+	            if (rs.next()) {
+	                return rs.getInt("person_id");
+	            } 
+	        }
+			
+        }
+		catch(SQLException e) 
+		{
+			System.out.println("erreur");
+		}
+		return -1;
 	}
 
 }

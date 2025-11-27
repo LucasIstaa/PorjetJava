@@ -1,5 +1,6 @@
 package be.itasse.projet;
 
+import be.itasse.projet.DAO.MemberDAO;
 import be.itasse.projet.DAO.PersonDAO;
 import be.itasse.projet.DAO.ProjetConnection;
 
@@ -89,16 +90,9 @@ public abstract class Person
 		this.is_treasurer = b;
 	}
 	
-	public void setId(int i) 
+	public void setId() 
 	{
-		if(i>0) 
-		{
-			this.id = i;
-		}
-		else 
-		{
-			System.out.println("Erreur person_id");
-		}
+		this.id = getIdFromDataBase(this);
 	}
 	
 	public Person(String n, String f, String t, String p, String un) 
@@ -108,6 +102,7 @@ public abstract class Person
 		setTel(t);
 		setPassword(p);
 		setUsername(un);
+		setId();
 	}
 	
 	public Person() 
@@ -147,6 +142,13 @@ public abstract class Person
 		PersonDAO pd = new PersonDAO(ProjetConnection.getInstance());
 		return pd.CreatePerson(username);
 		
+	}
+	
+
+	public int getIdFromDataBase(Person p) 
+	{
+		PersonDAO pd = new PersonDAO(ProjetConnection.getInstance());
+		return pd.getId(p);
 	}
 
 }

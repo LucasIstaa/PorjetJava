@@ -7,12 +7,24 @@ import java.util.Objects;
 
 public class Vehicle 
 {
+	private int id;
+	private String brand;
 	private int seatNumber;
 	private int bikeSpotNumber;
 	private Member driver;
 	private List<Member> passengers = new ArrayList<Member>();
 	private List<Bike> bikes = new ArrayList<Bike>();
 	private List<Ride> rides = new ArrayList<Ride>();
+	
+	public int getId() 
+	{
+		return this.id;
+	}
+	
+	public String getBrand() 
+	{
+		return this.brand;
+	}
 	
 	public int getSeatNumber() 
 	{
@@ -65,6 +77,16 @@ public class Vehicle
 		this.driver = m;
 	}
 	
+	public void setBrand(String brand) 
+	{
+		this.brand = brand;
+	}
+	
+	public void setId(int i) 
+	{
+		this.id  = i;
+	}
+	
 	public void addPassenger(Member m) 
 	{
 		if(!passengers.contains(m)) 
@@ -108,14 +130,20 @@ public class Vehicle
 		else {return rides.remove(r);}
 	}
 	
-	public Vehicle(Member driver, int nseats, int nbikes, Ride r) 
+	public Vehicle(Member driver, int nseats, int nbikes,String brand, int id) 
 	{
 		setDriver(driver);
 		setSeatNumber(nseats);
 		setBikeSpotNumber(nbikes);
 		driver.setVehicle(this);
-		addRide(r);
-		r.addVehicle(this);
+		setBrand(brand);
+		setId(id);
+	}
+	
+	@Override
+	public String toString() {
+		return "Id : " + this.getId() + " Seat number : " + this.getSeatNumber() + " Bike number : " + this.getBikeSpotNumber() + " Brand : " + this.getBrand()+
+				" Driver : " + this.getDriver().toString();
 	}
 	
 	@Override

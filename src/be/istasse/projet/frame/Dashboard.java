@@ -12,7 +12,6 @@ public class Dashboard extends JFrame {
     private JPanel contentPane;
 
     public Dashboard() {
-    	
     }	
     
     public static void open(Person user) {

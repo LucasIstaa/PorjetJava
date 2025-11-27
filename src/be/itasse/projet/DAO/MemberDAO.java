@@ -5,9 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import be.itasse.projet.Category;
 import be.itasse.projet.*;
-import be.itasse.projet.Member;
 
 public class MemberDAO extends DAO<Member> {
 
@@ -61,29 +59,6 @@ public class MemberDAO extends DAO<Member> {
 	@Override
 	public Member find(int id) {
 		return null;
-	}
-	
-	public int getId(Member obj) 
-	{
-		String req = "SELECT person_id from Person where name=? and firstname=?";
-		
-		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
-			pst.setString(1, obj.getName());
-			pst.setString(2, obj.getFirstname());
-			
-			try (ResultSet rs = pst.executeQuery()) 
-	        {
-	            if (rs.next()) {
-	                return rs.getInt("person_id");
-	            } 
-	        }
-			
-        }
-		catch(SQLException e) 
-		{
-			System.out.println("erreur");
-		}
-		return -1;
 	}
 	
 	public boolean UsernameExist(Member obj) 
@@ -164,6 +139,34 @@ public class MemberDAO extends DAO<Member> {
 		if(c instanceof Cross) {return 3;}
 		if(c instanceof Downhill) {return 4;}
 		return -1;
+	}
+	
+	public boolean getVehicle(Member m)
+	{
+		String req = "SELECT v.vehicle_id , v.seatnumber, v.bikenumber,v.brand from vehicle v join person p on p.vehicle_id=v.vehicle_id where p.person_id=?";
+        Vehicle v = null;
+        try (PreparedStatement pst = this.connect.prepareStatement(req)) 
+         {
+             pst.setInt(1, m.getId());
+
+             try (ResultSet rs = pst.executeQuery()) 
+             {
+                 if(rs.next()) 
+                 {
+                 	v = new Vehicle(m, rs.getInt("seatnumber"), rs.getInt("bikenumber"), rs.getString("brand"), rs.getInt("vehicle_id"));
+                 	return true;
+                 }
+             }
+             catch(SQLException e) 
+             {
+            	 System.out.println("Erreur dans getVehicle memberdao");
+             }
+         }
+        catch(SQLException e) 
+        {
+       	 System.out.println("Erreur dans getVehicle memberdao");
+        }
+        return false;
 	}
 	
 	public MemberDAO(Connection conn) 
