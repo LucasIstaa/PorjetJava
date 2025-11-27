@@ -1,4 +1,4 @@
-package be.istasse.projet.frame;
+package be.istasse.projet.frame.member;
 
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
@@ -24,13 +25,17 @@ public class DashboardMember extends JFrame {
         setContentPane(contentPane);
         contentPane.setLayout(null);
         
+        JLabel lblTitle = new JLabel("Hello " + user.getName());
+        lblTitle.setFont(lblTitle.getFont().deriveFont(20f));
+        lblTitle.setBounds(180, 10, 200, 30); 
+        contentPane.add(lblTitle);
 
         JButton btnAddBike = new JButton("Add Bike");
         btnAddBike.setBounds(150, 50, 200, 30);
         contentPane.add(btnAddBike);
 
 
-        JButton btnAddVehicle = new JButton("Add Vehicle");
+        JButton btnAddVehicle = new JButton("Manage Vehicle");
         btnAddVehicle.setBounds(150, 100, 200, 30);
         contentPane.add(btnAddVehicle);
 
@@ -61,6 +66,14 @@ public class DashboardMember extends JFrame {
         	public void actionPerformed(ActionEvent e) {
         		AddVehicleFrame av = new AddVehicleFrame(user);
         		av.setVisible(true);
+        		dispose();
+        		
+        	}});
+        
+        btnAddBalance.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		ManageBalanceFrame mbf = new ManageBalanceFrame(user);
+        		mbf.setVisible(true);
         		dispose();
         		
         	}});

@@ -209,4 +209,10 @@ public class Member extends Person
     	return md.getVehicle(this);
     }
     
+    public boolean AddToBalance(double amount) 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.AddToBalance(this, amount);
+    }
+    
 }

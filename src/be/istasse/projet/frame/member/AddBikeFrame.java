@@ -1,10 +1,11 @@
-package be.istasse.projet.frame;
+package be.istasse.projet.frame.member;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import be.istasse.projet.frame.Dashboard;
 import be.itasse.projet.*;
 
 public class AddBikeFrame extends JFrame {
@@ -29,7 +30,8 @@ public class AddBikeFrame extends JFrame {
 
         
         JLabel lblBikeTitle = new JLabel("Bike Information:");
-        lblBikeTitle.setBounds(150, 20, 150, 20);
+        lblBikeTitle.setFont(lblBikeTitle.getFont().deriveFont(20f));
+        lblBikeTitle.setBounds(150, 20, 170, 20);
         contentPane.add(lblBikeTitle);
 
         JLabel lblBikeWeight = new JLabel("Weight (kg):");
