@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import be.istasse.projet.frame.member.DashboardMember;
 import be.itasse.projet.*;
 
 public class Dashboard extends JFrame {

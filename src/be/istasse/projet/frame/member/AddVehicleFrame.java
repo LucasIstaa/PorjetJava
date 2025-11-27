@@ -1,4 +1,4 @@
-package be.istasse.projet.frame;
+package be.istasse.projet.frame.member;
 
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
@@ -35,15 +35,15 @@ public class AddVehicleFrame extends JFrame {
 	     lblTitle.setFont(lblTitle.getFont().deriveFont(20f));
 	     contentPane.add(lblTitle);
 		 
-        JLabel lblBrand = new JLabel("Marque :");
+        JLabel lblBrand = new JLabel("Brand :");
         lblBrand.setBounds(50, 50, 120, 20);
         contentPane.add(lblBrand);
 
-        JLabel lblSeats = new JLabel("Places passagers :");
+        JLabel lblSeats = new JLabel("Seat number :");
         lblSeats.setBounds(50, 110, 150, 20);
         contentPane.add(lblSeats);
 
-        JLabel lblBikeNumber = new JLabel("Places vélos :");
+        JLabel lblBikeNumber = new JLabel("Bike number :");
         lblBikeNumber.setBounds(50, 170, 150, 20);
         contentPane.add(lblBikeNumber);
 
@@ -60,17 +60,17 @@ public class AddVehicleFrame extends JFrame {
         contentPane.add(txtBikeNumber);
 		
         JButton btnBack = new JButton("Back");
-        btnBack.setBounds(30, 320, 100, 30);
+        btnBack.setBounds(30, 210, 100, 30);
         contentPane.add(btnBack);
 
 
         JButton btnDelete = new JButton("Delete Vehicle");
-        btnDelete.setBounds(160, 320, 150, 30);
+        btnDelete.setBounds(160, 210, 150, 30);
         contentPane.add(btnDelete);
 
 
         JButton btnAdd = new JButton("Add Vehicle");
-        btnAdd.setBounds(330, 320, 120, 30);
+        btnAdd.setBounds(330, 210, 120, 30);
         contentPane.add(btnAdd);
         
 		//code
