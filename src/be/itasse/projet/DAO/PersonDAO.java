@@ -137,6 +137,7 @@ public class PersonDAO extends DAO<Person>{
 	                        }
 	                    }
 	                }
+	                
 
 	                return new Member(name, firstname, tel, pwd, un, balance, categories, bikes);
 	            }
@@ -154,23 +155,7 @@ public class PersonDAO extends DAO<Person>{
 	
 	@Override
 	public boolean create(Person obj) {
-		try 
-		{
-			ResultSet result  = this.connect.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY).executeQuery(
-					"SELECT username,password from Person where person_id=1");
-			
-				while(result.next()) 
-				{
-					System.out.println("test");
-					System.out.println(result.getString("username"));
-				}
-			
-		}
-		catch(SQLException e) 
-		{
-			e.printStackTrace();
-		}
-		
+	
 		return false;
 	}
 
@@ -233,6 +218,29 @@ public class PersonDAO extends DAO<Person>{
 		
 		return -1;
 		
+	}
+	
+	public int getId(Person obj) 
+	{
+		String req = "SELECT person_id from Person where name=? and firstname=?";
+		
+		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
+			pst.setString(1, obj.getName());
+			pst.setString(2, obj.getFirstname());
+			
+			try (ResultSet rs = pst.executeQuery()) 
+	        {
+	            if (rs.next()) {
+	                return rs.getInt("person_id");
+	            } 
+	        }
+			
+        }
+		catch(SQLException e) 
+		{
+			System.out.println("erreur");
+		}
+		return -1;
 	}
 
 }

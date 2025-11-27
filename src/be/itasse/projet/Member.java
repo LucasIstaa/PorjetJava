@@ -4,6 +4,7 @@ import java.util.*;
 
 import be.itasse.projet.DAO.BikeDAO;
 import be.itasse.projet.DAO.MemberDAO;
+import be.itasse.projet.DAO.PersonDAO;
 import be.itasse.projet.DAO.ProjetConnection;
 
 public class Member extends Person
@@ -22,13 +23,12 @@ public class Member extends Person
 	
 	public void setId() 
 	{
-		super.setId(getId());
+		super.setId();
 	}
 	
 	public int getId() 
 	{
-		MemberDAO mb = new MemberDAO(ProjetConnection.getInstance());
-		return mb.getId(this);
+		return super.getId();
 	}
 	
 	public void addCategory(Category c) 
@@ -182,8 +182,8 @@ public class Member extends Person
 	
     public boolean AccountExist() 
     {
-    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
-    	if(md.getId(this) != -1) 
+    	PersonDAO pd = new PersonDAO(ProjetConnection.getInstance());
+    	if(pd.getId(this) != -1) 
     	{
     		return true;
     	}
@@ -201,6 +201,12 @@ public class Member extends Person
     {
     	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
     	return md.RegisterCategory(this);
+    }
+    
+    public boolean getVehicleDataBase() 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.getVehicle(this);
     }
     
 }

@@ -23,7 +23,7 @@ public class DashboardMember extends JFrame {
         contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
         setContentPane(contentPane);
         contentPane.setLayout(null);
-
+        
 
         JButton btnAddBike = new JButton("Add Bike");
         btnAddBike.setBounds(150, 50, 200, 30);
@@ -53,6 +53,14 @@ public class DashboardMember extends JFrame {
         	public void actionPerformed(ActionEvent e) {
         		AddBikeFrame abf = new AddBikeFrame(user);
         		abf.setVisible(true);
+        		dispose();
+        		
+        	}});
+        
+        btnAddVehicle.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		AddVehicleFrame av = new AddVehicleFrame(user);
+        		av.setVisible(true);
         		dispose();
         		
         	}});
