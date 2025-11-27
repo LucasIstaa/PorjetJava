@@ -4,10 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import be.itasse.projet.DAO.ProjetConnection;
+import be.itasse.projet.DAO.VehicleDAO;
+
 
 public class Vehicle 
 {
-	private int id;
+	private int id = 0;
 	private String brand;
 	private int seatNumber;
 	private int bikeSpotNumber;
@@ -19,6 +22,12 @@ public class Vehicle
 	public int getId() 
 	{
 		return this.id;
+	}
+	
+	public void setIdFRomDataBase() 
+	{
+		VehicleDAO vd = new VehicleDAO(ProjetConnection.getInstance());
+		setId(vd.getIdFromDataBase(this.driver));
 	}
 	
 	public String getBrand() 
@@ -140,6 +149,16 @@ public class Vehicle
 		setId(id);
 	}
 	
+	public Vehicle(Member driver, int nseats, int nbikes,String brand) 
+	{
+		setDriver(driver);
+		setSeatNumber(nseats);
+		setBikeSpotNumber(nbikes);
+		driver.setVehicle(this);
+		setBrand(brand);
+		setIdFRomDataBase();
+	}
+	
 	@Override
 	public String toString() {
 		return "Id : " + this.getId() + " Seat number : " + this.getSeatNumber() + " Bike number : " + this.getBikeSpotNumber() + " Brand : " + this.getBrand()+
@@ -160,5 +179,24 @@ public class Vehicle
     @Override
     public int hashCode() {
         return Objects.hash(seatNumber, bikeSpotNumber,driver);
+    }
+    
+    public boolean delete() 
+    {
+    	VehicleDAO vd = new VehicleDAO(ProjetConnection.getInstance());
+    	boolean ok =  vd.delete(this);
+    	if(ok) {this.getDriver().setVehicle(null);}
+    	return ok;
+    	
+    }
+    
+    public boolean Create(Member m) 
+    {
+    	VehicleDAO vd = new VehicleDAO(ProjetConnection.getInstance());
+    	this.setDriver(m);
+    	boolean ok = vd.create(this);
+    	boolean ok2 = false;
+    	if(ok) {ok2 = vd.updatePerson(this);}
+    	return ok==true && ok2==true;
     }
 }

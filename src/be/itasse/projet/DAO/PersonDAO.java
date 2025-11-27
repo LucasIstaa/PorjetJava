@@ -155,23 +155,7 @@ public class PersonDAO extends DAO<Person>{
 	
 	@Override
 	public boolean create(Person obj) {
-		try 
-		{
-			ResultSet result  = this.connect.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY).executeQuery(
-					"SELECT username,password from Person where person_id=1");
-			
-				while(result.next()) 
-				{
-					System.out.println("test");
-					System.out.println(result.getString("username"));
-				}
-			
-		}
-		catch(SQLException e) 
-		{
-			e.printStackTrace();
-		}
-		
+	
 		return false;
 	}
 

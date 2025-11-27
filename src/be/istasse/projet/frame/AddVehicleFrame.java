@@ -1,10 +1,13 @@
 package be.istasse.projet.frame;
 
 import java.awt.EventQueue;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
@@ -71,20 +74,91 @@ public class AddVehicleFrame extends JFrame {
         contentPane.add(btnAdd);
         
 		//code
+        
+        btnBack.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		dispose();
+        		DashboardMember dbm = new DashboardMember(user);
+        		dbm.setVisible(true);
+        		
+        	}});
 		
 		if(user.getVehicleDataBase()) 
 		{
-			Vehicle v = user.getVehicle();
-			System.out.println(v.toString());
-			txtBrand.setText(v.getBrand());
-			txtSeats.setText(String.valueOf(v.getSeatNumber()));
-			txtBikeNumber.setText(String.valueOf(v.getBikeSpotNumber()));
+			
+			txtBrand.setText(user.getVehicle().getBrand());
+			txtSeats.setText(String.valueOf(user.getVehicle().getSeatNumber()));
+			txtBikeNumber.setText(String.valueOf(user.getVehicle().getBikeSpotNumber()));
+			
+			
+			btnDelete.addActionListener(new ActionListener() {
+	        	public void actionPerformed(ActionEvent e) {
+	        		if(user.getVehicle().delete()) 
+	        		{
+	        			dispose();
+	        			AddVehicleFrame avf = new AddVehicleFrame(user);
+	        			avf.setVisible(true);
+	        		}
+	        		else 
+	        		{
+	        			JOptionPane.showMessageDialog(null, "An error occured");
+	        		}
+	        		
+	        	}});
+			
+			btnAdd.addActionListener(new ActionListener() {
+	        	public void actionPerformed(ActionEvent e) {
+	        		JOptionPane.showMessageDialog(null, "You already have a vehicle registered");
+	        		
+	        	}});
+			
+			
 		}
 		else 
 		{
 			txtBrand.setText("No vehicle registered");
 			txtSeats.setText("No vehicle registered");
 			txtBikeNumber.setText("No vehicle registered");
+			
+			btnDelete.addActionListener(new ActionListener() {
+	        	public void actionPerformed(ActionEvent e) {
+	        		JOptionPane.showMessageDialog(null, "You have no vehicle registered");
+	        		
+	        	}});
+			
+			btnAdd.addActionListener(new ActionListener() {
+	        	public void actionPerformed(ActionEvent e) {
+	        		try {
+		        		String brand = txtBrand.getText();
+		        		int seatnumber = Integer.parseInt(txtSeats.getText());
+		        		int bikespot = Integer.parseInt(txtBikeNumber.getText());
+		        		
+		        		if(brand.isBlank() || seatnumber <0 || bikespot<0 || brand.equals("No vehicle registered")) 
+		        		{
+		        			JOptionPane.showMessageDialog(null, "Fill the text field");
+		        			return;
+		        		}
+		        		
+		        		Vehicle v = new Vehicle(user, seatnumber, bikespot, brand, bikespot);
+		        		if(v.Create(user)) 
+		        		{
+		        			dispose();
+		        			AddVehicleFrame avf = new AddVehicleFrame(user);
+		        			
+		        			avf.setVisible(true);
+		        		}
+		        		else 
+		        		{
+		        			JOptionPane.showMessageDialog(null, "An error occured");
+		        		}
+		        		
+	        		}
+	        		catch(NumberFormatException ex) 
+	        		{
+	        			JOptionPane.showMessageDialog(null, "Enter valid seat and bike number");
+	        		}
+	        		
+	        	}});
 		}
 	}
 	

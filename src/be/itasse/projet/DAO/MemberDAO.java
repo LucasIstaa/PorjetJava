@@ -30,16 +30,15 @@ public class MemberDAO extends DAO<Member> {
 		        
 		        if(rows == 0) 
 		        {
-		        	System.out.println("Insertion ratée");
+		        	System.out.println("Insertion ratée dans create memberdao");
 		        	return false;
 		        }
 		        
-		        System.out.println("Insertion réussie");
 		        return true;
 	        }
 		catch(SQLException e) 
 		{
-			System.out.println("erreur");
+			System.out.println("erreur dans create memberdao");
 		}
 		return false;
 	}
@@ -143,11 +142,12 @@ public class MemberDAO extends DAO<Member> {
 	
 	public boolean getVehicle(Member m)
 	{
-		String req = "SELECT v.vehicle_id , v.seatnumber, v.bikenumber,v.brand from vehicle v join person p on p.vehicle_id=v.vehicle_id where p.person_id=?";
+		
+		String req = "SELECT v.vehicle_id , v.seatnumber, v.bikenumber,v.brand from vehicle v join person p on p.vehicle_id=v.vehicle_id where v.vehicle_id=?";
         Vehicle v = null;
         try (PreparedStatement pst = this.connect.prepareStatement(req)) 
          {
-             pst.setInt(1, m.getId());
+            pst.setInt(1, getVehicleId(m));
 
              try (ResultSet rs = pst.executeQuery()) 
              {
@@ -166,7 +166,38 @@ public class MemberDAO extends DAO<Member> {
         {
        	 System.out.println("Erreur dans getVehicle memberdao");
         }
+        
         return false;
+	}
+	
+	public int getVehicleId(Member m) 
+	{
+		VehicleDAO vd = new VehicleDAO(ProjetConnection.getInstance());
+		int i = vd.getIdFromDataBase(m);
+		String req = "SELECT vehicle_id from Person where person_id=?";
+		
+		try (PreparedStatement pst = this.connect.prepareStatement(req)) 
+        {
+           pst.setInt(1, m.getId());
+
+            try (ResultSet rs = pst.executeQuery()) 
+            {
+                if(rs.next()) 
+                {
+                	
+                	return rs.getInt("vehicle_id");
+                }
+            }
+            catch(SQLException e) 
+            {
+           	 System.out.println("Erreur dans getVehicleId memberdao");
+            }
+        }
+       catch(SQLException e) 
+       {
+      	 System.out.println("Erreur dans getVehicleId memberdao");
+       }
+		return -1;
 	}
 	
 	public MemberDAO(Connection conn) 
