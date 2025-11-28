@@ -4,9 +4,9 @@ import java.util.Objects;
 
 public class Downhill  extends MountainBike
 {
-	public Downhill(Calendar c) 
+	public Downhill() 
 	{
-		super(c);
+		super();
 	}
 	
 	@Override

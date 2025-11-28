@@ -1,5 +1,6 @@
 package be.itasse.projet;
 
+import java.time.LocalDate;
 import java.util.*;
 
 import be.itasse.projet.DAO.BikeDAO;
@@ -10,6 +11,7 @@ import be.itasse.projet.DAO.ProjetConnection;
 public class Member extends Person
 {
 	private double balance;
+	LocalDate inscription_date;
 	private List<Category> categories = new ArrayList<Category>();
 	private List<Inscription> inscriptions = new ArrayList<Inscription>();
 	private List<Bike> bikes = new ArrayList<Bike>();
@@ -19,6 +21,16 @@ public class Member extends Person
 	public void setBalance(double b) 
 	{
 		this.balance = b;
+	}
+	
+	public void setInscriptionDate(LocalDate t) 
+	{
+		this.inscription_date = t;
+	}
+	
+	public LocalDate getInscriptionDate() 
+	{
+		return this.inscription_date;
 	}
 	
 	public void setId() 
@@ -112,7 +124,7 @@ public class Member extends Person
 	
 
 	
-	public Member(String n, String f, String t,String p,String un, double balance,List<Category> c, List<Bike> bi)
+	public Member(String n, String f, String t,String p,String un, double balance,List<Category> c, List<Bike> bi, LocalDate ti)
 	{
 		super(n,f,t,p,un);
 		setBalance(balance);
@@ -124,11 +136,12 @@ public class Member extends Person
 		}
 		this.setIsManager(false);
 		this.setIsTreasurer(false);
+		this.setInscriptionDate(ti);
 	}
 	
 	
 	//Account creation constructor
-	public Member(String n, String f, String t,String p,String un,List<Category> c, Bike bi)
+	public Member(String n, String f, String t,String p,String un,List<Category> c, Bike bi, LocalDate inscriptiondate)
 	{
 		super(n,f,t,p,un);
 		setBalance(0);
@@ -137,6 +150,7 @@ public class Member extends Person
 		bi.setOwner(this);
 		this.setIsManager(false);
 		this.setIsTreasurer(false);
+		setInscriptionDate(inscriptiondate);
 	}
 	
 	@Override
@@ -156,7 +170,8 @@ public class Member extends Person
     @Override
     public String toString() {
     	return "Name : " + this.getName() + " FirstName : " + this.getFirstname() + " Phone : " + this.getTel() +
-				" Id : " + this.getId() + " password : " + this.getPassword() + " username : " + this.getUsername() + " balance :" + this.getBalance();
+				" Id : " + this.getId() + " password : " + this.getPassword() + " username : " + this.getUsername() + " balance :" + this.getBalance()+
+				" Inscription date : " + this.getInscriptionDate().toString();
     }
     
     public boolean CreateAccount(Member m) 
@@ -213,6 +228,18 @@ public class Member extends Person
     {
     	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
     	return md.AddToBalance(this, amount);
+    }
+    
+    public boolean addCategoryToDataBase() 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.RegisterCategory(this);
+    }
+    
+    public boolean DeleteCategory(List<Category> l) 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.DeleteCategories(l, this.getId());
     }
     
 }

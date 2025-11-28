@@ -54,6 +54,10 @@ public class DashboardMember extends JFrame {
         btnManageInscriptions.setBounds(150, 250, 200, 30);
         contentPane.add(btnManageInscriptions);
         
+        JButton btnManageFee = new JButton("Manage Fee");
+        btnManageFee.setBounds(150, 300, 200, 30);
+        contentPane.add(btnManageFee);
+        
         btnAddBike.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		AddBikeFrame abf = new AddBikeFrame(user);
@@ -74,6 +78,14 @@ public class DashboardMember extends JFrame {
         	public void actionPerformed(ActionEvent e) {
         		ManageBalanceFrame mbf = new ManageBalanceFrame(user);
         		mbf.setVisible(true);
+        		dispose();
+        		
+        	}});
+        
+        btnManageFee.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		ManageFeeFrame mf = new ManageFeeFrame(user);
+        		mf.setVisible(true);
         		dispose();
         		
         	}});

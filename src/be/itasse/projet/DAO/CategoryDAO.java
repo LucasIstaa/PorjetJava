@@ -15,7 +15,7 @@ public class CategoryDAO extends DAO<Category>{
 	
 	public int getNum(String type) 
 	{
-		String req = "Select num from category where type =?";
+		String req = "Select num from Category where type =?";
 		
 		try (PreparedStatement pst = this.connect.prepareStatement(req)) 
 	    {
@@ -36,6 +36,7 @@ public class CategoryDAO extends DAO<Category>{
 	    catch (SQLException e) 
 	    {
 	        System.out.println("Erreur dans CategoryDAO getNum()");
+	        e.printStackTrace();
 	        return -1;
 	    }
 	}
@@ -60,8 +61,9 @@ public class CategoryDAO extends DAO<Category>{
 
 	@Override
 	public Category find(int id) {
-		// TODO Auto-generated method stub
 		return null;
 	}
+	
+
 
 }

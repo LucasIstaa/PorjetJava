@@ -17,6 +17,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.awt.event.ActionEvent;
@@ -31,19 +32,6 @@ public class AccountCreationFrame extends JFrame {
     private JTextField txtUsername;
     private JPasswordField txtPassword;
 
-   
-    public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                try {
-                    AccountCreationFrame frame = new AccountCreationFrame();
-                    frame.setVisible(true);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-    }
 
     public AccountCreationFrame() {
         setTitle("Account Creation");
@@ -154,7 +142,6 @@ public class AccountCreationFrame extends JFrame {
 	        		    String pwd = new String(txtPassword.getPassword());
 	        		    String un = txtUsername.getText();
 	        		    List<String> categories = listCategories.getSelectedValuesList();
-	        		    Calendar cal = new Calendar();
 	        		    double weight = Double.parseDouble(txtBikeWeight.getText());
 	        		    double lenght = Double.parseDouble(txtBikeLength.getText());
 	        		    String choiceBikeCategory = (String) comboBikeType.getSelectedItem();
@@ -164,7 +151,7 @@ public class AccountCreationFrame extends JFrame {
 	        		    {
 	        		    	throw new Exception();
 	        		    }
-	        		    
+
 	        		    if (ln.isEmpty() || fn.isEmpty() || phone.isEmpty() || pwd.isEmpty() || un.isEmpty() || categories.isEmpty()) {
 	        		        throw new NullPointerException();
 	        		    }
@@ -178,19 +165,19 @@ public class AccountCreationFrame extends JFrame {
 	        		        switch (cat) 
 	        		        {
 	        		            case "VTT - Downhill":
-	        		                ca.add(new Downhill(cal));
+	        		                ca.add(new Downhill());
 	        		                break;
 
 	        		            case "VTT - Cross":
-	        		                ca.add(new Cross(cal));
+	        		                ca.add(new Cross());
 	        		                break;
 
 	        		            case "VTT - Trial":
-	        		                ca.add(new Trial(cal));
+	        		                ca.add(new Trial());
 	        		                break;
 
 	        		            case "RoadBike":
-	        		                ca.add(new RoadBike(cal));
+	        		                ca.add(new RoadBike());
 	        		                break;
 	        		        }
 	        		    }
@@ -198,25 +185,25 @@ public class AccountCreationFrame extends JFrame {
 	        		    switch(choiceBikeCategory) 
 	        		    {
 	    		            case "VTT - Downhill":
-	    		                bikec = new Downhill(cal);
+	    		                bikec = new Downhill();
 	    		                break;
 	
 	    		            case "VTT - Cross":
-	    		                bikec = new Cross(cal);
+	    		                bikec = new Cross();
 	    		                break;
 	
 	    		            case "VTT - Trial":
-	    		                bikec = new Trial(cal);
+	    		                bikec = new Trial();
 	    		                break;
 	
 	    		            case "RoadBike":
-	    		                bikec = new RoadBike(cal);
+	    		                bikec = new RoadBike();
 	    		                break;
 	        		    }
 	        		    
 	        		    Bike b = new Bike(bikec,weight,lenght); 
-	        		    
-	        		    Member m = new Member(ln, fn, phone, pwd, un, ca, b);
+	        		    LocalDate now = LocalDate.now();
+	        		    Member m = new Member(ln, fn, phone, pwd, un, ca, b,now);
 	        		    
 	        		    if(m.AccountExist()) 
 	        		    {
@@ -242,6 +229,7 @@ public class AccountCreationFrame extends JFrame {
 	        		catch(NullPointerException ex) 
 	        		{
 	        			JOptionPane.showMessageDialog(null, "Please fill all the input field");
+	        			ex.printStackTrace();
 	        		}
 	        		catch(Exception exc) 
 	        		{

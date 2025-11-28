@@ -4,9 +4,9 @@ import java.util.Objects;
 
 public abstract class MountainBike extends Category
 {
-	public MountainBike(Calendar c) 
+	public MountainBike() 
 	{
-		super(c);
+		super();
 	}
 	
 	@Override

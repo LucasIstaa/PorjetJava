@@ -4,9 +4,9 @@ import java.util.Objects;
 
 public class Cross extends MountainBike
 {
-	public Cross(Calendar c) 
+	public Cross() 
 	{
-		super(c);
+		super();
 	}
 	
 	@Override

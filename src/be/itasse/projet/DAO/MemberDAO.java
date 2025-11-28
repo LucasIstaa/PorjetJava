@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 import be.itasse.projet.*;
 
@@ -12,8 +13,8 @@ public class MemberDAO extends DAO<Member> {
 	
 	@Override
 	public boolean create(Member obj) {
-		String req = "INSERT INTO Person(name, firstname, tel, password, username, is_manager, is_treasurer, balance) "
-	               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+		String req = "INSERT INTO Person(name, firstname, tel, password, username, is_manager, is_treasurer, balance,inscription_date) "
+	               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?,?)";
 		
 		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
 
@@ -25,6 +26,7 @@ public class MemberDAO extends DAO<Member> {
 		        pst.setBoolean(6, false);
 		        pst.setBoolean(7, false);
 		        pst.setDouble(8, 0.0);
+		        pst.setDate(9, java.sql.Date.valueOf(obj.getInscriptionDate()));
 		        
 		        int rows = pst.executeUpdate();
 		        
@@ -87,39 +89,51 @@ public class MemberDAO extends DAO<Member> {
 		return false;
 	}
 	
+	
 	public boolean RegisterCategory(Member m) 
 	{
 		String req = "Insert into Membre_categorie(person_id,num) VALUES(?,?)";
 		int i = 0;
-		int Catn = m.getCategories().size();
+		int existing = 0;
+		for(Category c : m.getCategories()) 
+		{
+			if(!Registered(c.getNum(), m.getId())) 
+			{
+				existing++;
+			}
+		}
+		int Catn = m.getCategories().size()-existing;
 		int rows = 0;
 		
 		try(PreparedStatement pst = this.connect.prepareStatement(req))
 		{
-			pst.setInt(1, m.getId());
+			pst.setInt(1, m.getIdFromDataBase(m));
 			
 			for(Category c : m.getCategories()) 
 			{
-				int num = getNumFromClass(c);
-				
-				if(num == -1) 
+				if(!Registered(c.getNum(), m.getId())) 
 				{
+					int num = c.getNum();
+					if(num == -1) 
+					{
+						
+						System.out.println("Erreur dans getNumFromClasse");
+						return false;
+					}
 					
-					System.out.println("Erreur dans getNumFromClasse");
-					return false;
+					pst.setInt(2, num);
+					rows = pst.executeUpdate();
+					
+					if(rows==1) 
+					{
+						i++;
+					}
+					else 
+					{
+						return false;
+					}
 				}
 				
-				pst.setInt(2, num);
-				rows = pst.executeUpdate();
-				
-				if(rows==1) 
-				{
-					i++;
-				}
-				else 
-				{
-					return false;
-				}
 			}
 			
 			return i==Catn;
@@ -131,14 +145,6 @@ public class MemberDAO extends DAO<Member> {
 		return false;
 	}
 	
-	public int getNumFromClass(Category c) 
-	{
-		if(c instanceof RoadBike) {return 1;}
-		if(c instanceof Trial) {return 2;}
-		if(c instanceof Cross) {return 3;}
-		if(c instanceof Downhill) {return 4;}
-		return -1;
-	}
 	
 	public boolean getVehicle(Member m)
 	{
@@ -242,6 +248,65 @@ public class MemberDAO extends DAO<Member> {
    		System.out.println("Erreur dans Memberdao addtobalance");
        }
 		return false;
+	}
+	
+	public boolean DeleteCategories(List<Category> l, int id) 
+	{
+		String req = "DELETE FROM membre_categorie where person_id=? and num=?";
+		int end = l.size();
+		int i = 0;
+		try (PreparedStatement pst = this.connect.prepareStatement(req)) 
+        {
+			pst.setInt(1, id);
+			
+			for(Category c : l) 
+			{
+				pst.setInt(2, c.getNum());
+				int rows = pst.executeUpdate();
+				
+				if(rows==1) 
+				{
+					i++;
+				}
+				else 
+				{
+					return false;
+				}
+			}
+			return i==end;
+
+        }
+		catch(SQLException e) 
+	       {
+	   		System.out.println("Erreur dans Memberdao DelteCategory");
+	   		return false;
+	       }
+	}
+	
+	public boolean Registered(int num, int id) 
+	{
+		String req = "SELECT * from membre_categorie where num=? and person_id=?";
+		
+		try (PreparedStatement pst = this.connect.prepareStatement(req)) 
+        {
+			pst.setInt(1, num);
+			pst.setInt(2, id);
+			
+			try(ResultSet rs = pst.executeQuery())
+			{
+				if(rs.next()) 
+				{
+					return true;
+				}
+				return false;
+			}
+        }
+		catch(SQLException e) 
+	       {
+	   		System.out.println("Erreur dans Memberdao Registered");
+	   		e.printStackTrace();
+	   		return false;
+	       }
 	}
 	
 	public MemberDAO(Connection conn) 
