@@ -3,6 +3,10 @@ package be.itasse.projet;
 import java.lang.ref.Cleaner.Cleanable;
 import java.util.*;
 
+import be.itasse.projet.DAO.CategoryDAO;
+import be.itasse.projet.DAO.ProjetConnection;
+import be.itasse.projet.DAO.RideDAO;
+
 public class Calendar implements Cleanable 
 {
 	private List<Ride> rides = new ArrayList<Ride>();
@@ -22,8 +26,10 @@ public class Calendar implements Cleanable
 	{
 		if(!rides.contains(r)) 
 		{
-			rides.add(r);
+			rides.add(r);	
 		}
+		
+		
 		
 	}
 	
@@ -41,7 +47,6 @@ public class Calendar implements Cleanable
 	
 	public Calendar() 
 	{
-		
 	}
 	
 	@Override
@@ -61,5 +66,22 @@ public class Calendar implements Cleanable
     public void clean() {
     	//ajouter suppression dans db
     	
+    }
+    
+    public void loadRides() 
+    {
+		RideDAO rd = new RideDAO(ProjetConnection.getInstance());
+		rd.getRidesByCategory( this);
+    }
+    
+    public void getRidesInDataBase()
+    {
+    	RideDAO rd = new RideDAO(ProjetConnection.getInstance());
+    	List<Ride> r= rd.getRidesByCategory(this);
+    	for(Ride ri : r) 
+    	{
+    		this.addRide(ri);
+    		System.out.println(ri.toString());
+    	}
     }
 }

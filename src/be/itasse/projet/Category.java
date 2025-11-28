@@ -17,6 +17,8 @@ public abstract class Category implements Cleanable
 	{
 		this.calendar = new Calendar();
 	    this.calendar.setCategory(this);
+		this.calendar.loadRides();
+
 		
 		 if (this instanceof Cross) {
 			 this.num = getDataBaseNum("Cross");
@@ -30,7 +32,7 @@ public abstract class Category implements Cleanable
 		    else if (this instanceof RoadBike) {
 		    	this.num =  getDataBaseNum("RoadBike");
 		    }
-		 
+			this.calendar.getRidesInDataBase();
 	}
 	
 	public int getDataBaseNum(String type) 

@@ -46,8 +46,7 @@ public class PersonDAO extends DAO<Person>{
 
 	        try (ResultSet rs = pst.executeQuery()) 
 	        {
-	            if (!rs.next())
-	                return null;
+	            if (!rs.next()) {return null;}
 
 	            int person_id = rs.getInt("person_id");
 	            String name = rs.getString("name");
@@ -61,7 +60,6 @@ public class PersonDAO extends DAO<Person>{
 	            int num = rs.getInt("num");
 	            LocalDate inscription = rs.getDate("inscription_date").toLocalDate();
 
-	            Calendar cal = new Calendar();
 	            Category c = null;
 
 	            if (isManager)

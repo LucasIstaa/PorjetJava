@@ -4,7 +4,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import be.istasse.projet.frame.member.DashboardMember;
+import be.istasse.projet.frame.member.*;
+import be.istasse.projet.frame.manager.*;
 import be.itasse.projet.*;
 
 public class Dashboard extends JFrame {
@@ -16,10 +17,14 @@ public class Dashboard extends JFrame {
     }	
     
     public static void open(Person user) {
-        if (user instanceof Member) {
-            new DashboardMember((Member) user).setVisible(true);
+        if (user instanceof Member) 
+        {
+        	DashboardMember dm = new DashboardMember((Member)user);
+        	dm.setVisible(true);
+            
         } else if (user instanceof Manager) {
-    
+        	DashboardManagerFrame dm = new DashboardManagerFrame((Manager) user);
+        	dm.setVisible(true);
         } else if (user instanceof Treasurer) {
     
         }
