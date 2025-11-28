@@ -88,26 +88,25 @@ public class AddBikeFrame extends JFrame {
             	double weight = Double.parseDouble(txtBikeWeight.getText());
     		    double length = Double.parseDouble(txtBikeLength.getText());
     		    Category bikec = null;
-    		    Calendar cal = new Calendar();
     		    
     		    
     		    
     		    switch(choiceBikeCategory) 
     		    {
 		            case "VTT - Downhill":
-		                bikec = new Downhill(cal);
+		                bikec = new Downhill();
 		                break;
 
 		            case "VTT - Cross":
-		                bikec = new Cross(cal);
+		                bikec = new Cross();
 		                break;
 
 		            case "VTT - Trial":
-		                bikec = new Trial(cal);
+		                bikec = new Trial();
 		                break;
 
 		            case "RoadBike":
-		                bikec = new RoadBike(cal);
+		                bikec = new RoadBike();
 		                break;
     		    }
     		    

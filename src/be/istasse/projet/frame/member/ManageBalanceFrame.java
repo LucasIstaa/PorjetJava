@@ -23,7 +23,7 @@ public class ManageBalanceFrame extends JFrame {
         setContentPane(contentPane);
         contentPane.setLayout(null);
 
-        lblCurrentBalance = new JLabel("Current Balance: " + user.getBalance());
+        lblCurrentBalance = new JLabel("Current Balance: " + user.getBalance() + " €");
         lblCurrentBalance.setBounds(150, 30, 200, 25);
         contentPane.add(lblCurrentBalance);
 

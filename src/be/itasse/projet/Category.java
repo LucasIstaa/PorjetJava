@@ -13,8 +13,10 @@ public abstract class Category implements Cleanable
 	private List<Member> members = new ArrayList<Member>();
 	private Calendar calendar;
 	
-	public Category(Calendar c) 
+	public Category() 
 	{
+		this.calendar = new Calendar();
+	    this.calendar.setCategory(this);
 		
 		 if (this instanceof Cross) {
 			 this.num = getDataBaseNum("Cross");
@@ -29,8 +31,6 @@ public abstract class Category implements Cleanable
 		    	this.num =  getDataBaseNum("RoadBike");
 		    }
 		 
-		setCalendar(c);
-		c.setCategory(this);
 	}
 	
 	public int getDataBaseNum(String type) 

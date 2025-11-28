@@ -1,6 +1,7 @@
 package be.itasse.projet.DAO;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,13 +22,13 @@ public class PersonDAO extends DAO<Person>{
 		switch(t) 
 		{
 			case "RoadBike":
-				return new RoadBike(cal);
+				return new RoadBike();
 			case "Downhill":
-				return new Downhill(cal);
+				return new Downhill();
 			case "Trial":
-				return new Trial(cal);
+				return new Trial();
 			case "Cross":
-				return new Cross(cal);
+				return new Cross();
 				
 		}
 		System.out.println("Erreur dans getCategoryFromType");
@@ -36,7 +37,7 @@ public class PersonDAO extends DAO<Person>{
 	
 	public Person CreatePerson(String username) 
 	{
-	    String req = "SELECT person_id,name,firstname,tel,password,username,is_manager,is_treasurer,balance,num "
+	    String req = "SELECT person_id,name,firstname,tel,password,username,is_manager,is_treasurer,balance,num,inscription_date "
 	               + "FROM Person WHERE username=?";
 
 	    try (PreparedStatement pst = this.connect.prepareStatement(req)) 
@@ -58,6 +59,7 @@ public class PersonDAO extends DAO<Person>{
 	            boolean isTreasurer = rs.getBoolean("is_treasurer");
 	            double balance = rs.getDouble("balance");
 	            int num = rs.getInt("num");
+	            LocalDate inscription = rs.getDate("inscription_date").toLocalDate();
 
 	            Calendar cal = new Calendar();
 	            Category c = null;
@@ -101,19 +103,19 @@ public class PersonDAO extends DAO<Person>{
 	                            switch (number) 
 	                            {
 	                                case 1: 
-	                                	categories.add(new RoadBike(cal)); 
+	                                	categories.add(new RoadBike()); 
 	                                break;
 	                                
 	                                case 2: 
-	                                	categories.add(new Trial(cal));
+	                                	categories.add(new Trial());
 	                                	break;
 	                                	
 	                                case 3: 
-	                                	categories.add(new Cross(cal)); 
+	                                	categories.add(new Cross()); 
 	                                	break;
 	                                	
 	                                case 4: 
-	                                	categories.add(new Downhill(cal)); 
+	                                	categories.add(new Downhill()); 
 	                                	break;
 	                            }
 	                        }
@@ -139,7 +141,7 @@ public class PersonDAO extends DAO<Person>{
 	                }
 	                
 
-	                return new Member(name, firstname, tel, pwd, un, balance, categories, bikes);
+	                return new Member(name, firstname, tel, pwd, un, balance, categories, bikes,inscription);
 	            }
 	        }
 	    }

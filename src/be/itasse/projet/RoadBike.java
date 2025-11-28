@@ -4,9 +4,9 @@ import java.util.Objects;
 
 public class RoadBike extends Category
 {
-	public RoadBike(Calendar c) 
+	public RoadBike() 
 	{
-		super(c);
+		super();
 	}
 	
 	@Override
