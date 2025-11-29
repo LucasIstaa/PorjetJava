@@ -135,7 +135,7 @@ public class Ride
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Ride r = (Ride) o;
-        return num == r.getNum();
+        return getId() == r.getId();
         		
     }
 
@@ -157,5 +157,20 @@ public class Ride
     {
     	RideDAO rd = new RideDAO(ProjetConnection.getInstance());
     	return rd.create(this);
+    }
+    
+    public boolean Delete() 
+    {
+    	RideDAO rd = new RideDAO(ProjetConnection.getInstance());
+    	this.calendar.removeRide(this);
+    	return rd.delete(this);
+    }
+    
+    public boolean modify(LocalDateTime t, double f) 
+    {
+    	this.setFee(f);
+    	this.setStartDate(t);
+    	RideDAO rd = new RideDAO(ProjetConnection.getInstance());
+    	return rd.update(this);
     }
 }

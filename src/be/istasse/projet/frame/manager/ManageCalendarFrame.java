@@ -9,7 +9,9 @@ import be.itasse.projet.Ride;
 
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
 import javax.swing.JButton;
 import javax.swing.DefaultListModel;
 
@@ -24,8 +26,8 @@ public class ManageCalendarFrame extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
-    private JList<String> listRides;
-    private DefaultListModel<String> model;
+    private JList<Ride> listRides;
+    private DefaultListModel<Ride> model;
 
     public ManageCalendarFrame(Manager user) {
 
@@ -49,10 +51,11 @@ public class ManageCalendarFrame extends JFrame {
 
         model = new DefaultListModel<>();
         listRides = new JList<>(model);
+        listRides.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         List<Ride> rides = user.getCategory().getCalendar().getRides();
         for(Ride r : rides) 
         {
-        	model.addElement(r.toString());
+        	model.addElement(r);
         }
         scrollPane.setViewportView(listRides);
 
@@ -83,19 +86,39 @@ public class ManageCalendarFrame extends JFrame {
 
         btnEdit.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                int index = listRides.getSelectedIndex();
-                if (index != -1) {
-                    model.set(index, model.get(index) + " [edited]");
+            	Ride selected = listRides.getSelectedValue();
+            	
+            	if(selected==null) 
+                {
+                	JOptionPane.showMessageDialog(null, "No Ride selected");
+                	
+                }
+                else 
+                {
+                		EditRideFrame f = new EditRideFrame(user, selected);
+                		f.setVisible(true);
+                		dispose();
                 }
             }
         });
 
         btnDelete.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                int index = listRides.getSelectedIndex();
-                if (index != -1) {
-                    model.remove(index);
-                }
+            	  Ride selected = listRides.getSelectedValue();
+                  int i = listRides.getSelectedIndex();
+                  
+                  if(selected==null) 
+                  {
+                  	JOptionPane.showMessageDialog(null, "No Ride selected");
+                  	
+                  }
+                  else 
+                  {
+                  		if(selected.Delete()) 
+                  		{
+                  			model.remove(i);
+                  		}       	
+                  }
             }
         });
 

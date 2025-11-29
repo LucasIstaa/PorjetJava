@@ -115,7 +115,6 @@ public class AddRideFrame extends JFrame {
                     return;
                 }
   
-                System.out.println(dateTime.toString());
 
                 Ride r = new Ride(dateTime, fee, user.getCategory().getCalendar());
 

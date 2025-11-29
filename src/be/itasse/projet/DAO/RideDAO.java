@@ -48,13 +48,50 @@ public class RideDAO extends DAO<Ride>{
 
 	@Override
 	public boolean delete(Ride obj) {
-		// TODO Auto-generated method stub
+		String req = "DELETE FROM Ride where ride_id=?";
+		
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.setInt(1, obj.getId());
+			
+			int rows = pst.executeUpdate();
+			
+			if(rows==1) 
+			{
+				return true;
+			}
+			return false;
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("Erreur dans delete ridedao");
+			e.printStackTrace();
+		}
 		return false;
 	}
 
 	@Override
 	public boolean update(Ride obj) {
-		// TODO Auto-generated method stub
+		String req = "UPDATE Ride set start_date=?, fee=? where ride_id=?";
+		
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.setTimestamp(1, Timestamp.valueOf(obj.getStartDate()));
+			pst.setDouble(2, obj.getFee());
+			pst.setInt(3, obj.getId());
+			
+			int rows = pst.executeUpdate();
+			
+			if(rows==1) 
+			{
+				return true;
+			}
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("Erreur dans update ridedao");
+			e.printStackTrace();
+		}
 		return false;
 	}
 
@@ -73,7 +110,6 @@ public class RideDAO extends DAO<Ride>{
 		try(PreparedStatement pst = this.connect.prepareStatement(req))
 		{
 			pst.setInt(1, cal.getCategory().getNum());
-			System.out.println(cal.getCategory().getNum());
 			
 			try(ResultSet rs = pst.executeQuery())
 			{

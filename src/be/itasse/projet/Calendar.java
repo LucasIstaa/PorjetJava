@@ -26,10 +26,9 @@ public class Calendar implements Cleanable
 	{
 		if(!rides.contains(r)) 
 		{
-			rides.add(r);	
+			rides.add(r);
 		}
-		
-		
+				
 		
 	}
 	
@@ -68,12 +67,6 @@ public class Calendar implements Cleanable
     	
     }
     
-    public void loadRides() 
-    {
-		RideDAO rd = new RideDAO(ProjetConnection.getInstance());
-		rd.getRidesByCategory( this);
-    }
-    
     public void getRidesInDataBase()
     {
     	RideDAO rd = new RideDAO(ProjetConnection.getInstance());
@@ -81,7 +74,6 @@ public class Calendar implements Cleanable
     	for(Ride ri : r) 
     	{
     		this.addRide(ri);
-    		System.out.println(ri.toString());
     	}
     }
 }
