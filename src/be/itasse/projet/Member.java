@@ -134,6 +134,7 @@ public class Member extends Person
 		{
 			this.addBike(b);
 			b.setOwner(this);
+			b.setIdFromDataBase();
 		}
 		this.setIsManager(false);
 		this.setIsTreasurer(false);

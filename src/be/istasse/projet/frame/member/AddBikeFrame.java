@@ -116,6 +116,7 @@ public class AddBikeFrame extends JFrame {
     		    if(user.addBike(b)) 
     		    {
     		    	b.CreateBike();
+    		    	JOptionPane.showMessageDialog(null, "Bike created");
     		    }
     		    else 
     		    {

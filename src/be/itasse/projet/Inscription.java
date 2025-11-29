@@ -2,17 +2,25 @@ package be.itasse.projet;
 
 import java.util.Objects;
 
+import be.itasse.projet.DAO.InscriptionDAO;
+import be.itasse.projet.DAO.ProjetConnection;
+
 public class Inscription 
 {
 	private boolean isPassenger;
-	private boolean hasBike;
+	private boolean isDriver;
 	private Member member;
 	private Bike bikeUsed;
 	private Ride ride;
 	
-	public boolean getHasBike() 
+	public boolean getIsDriver() 
 	{
-		return this.hasBike;
+		return this.isDriver;
+	}
+	
+	public void setIsDriver(boolean b) 
+	{
+		this.isDriver = b;
 	}
 	
 	public boolean getIsPassenger() 
@@ -45,16 +53,15 @@ public class Inscription
 		this.isPassenger = b;
 	}
 	
-	public void setHasBike(boolean b) 
-	{
-		this.hasBike = b;
-	}
 	
 	public void setBikeUsed(Bike b) 
 	{
 		this.bikeUsed = b;
-		setHasBike(true);
-		b.addInscription(this);
+		if(b!=null) 
+		{
+			b.addInscription(this);
+		}
+		
 	}
 	
 	public void setRide(Ride r) 
@@ -62,13 +69,14 @@ public class Inscription
 		this.ride = r;
 	}
 	
-	public Inscription(boolean p, boolean b, Ride r, Member m) 
+	public Inscription(boolean p, boolean d, Ride r, Member m,Bike b) 
 	{
 		setIsPassenger(p);
-		setHasBike(b);
 		setRide(r);
+		setIsDriver(d);
 		r.addInscription(this);
 		setMember(m);
+		setBikeUsed(b);
 	}
 	
 	@Override
@@ -86,6 +94,10 @@ public class Inscription
         return Objects.hash(member,ride);
     }
 
-	
+	public boolean Create() 
+	{
+		InscriptionDAO id = new InscriptionDAO(ProjetConnection.getInstance());
+		return id.create(this);
+	}
 	
 }

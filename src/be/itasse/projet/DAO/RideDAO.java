@@ -103,7 +103,6 @@ public class RideDAO extends DAO<Ride>{
 	
 	public List<Ride> getRidesByCategory(Calendar cal)
 	{
-		Thread.dumpStack();
 		DeleteRideIfTooLate(cal);
 		String req = "SELECT * from Ride where num=?";
 		List<Ride> rides = new ArrayList<Ride>();

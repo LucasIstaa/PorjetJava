@@ -7,12 +7,24 @@ import be.itasse.projet.DAO.ProjetConnection;
 
 public class Bike 
 {
+	private int id;
 	private double weight;
 	private Category type;
 	private double length;
 	private Member owner;
 	private Vehicle vehicleTaken;
 	private List<Inscription> inscriptions = new ArrayList<Inscription>();
+	
+	public int getId() 
+	{
+		return this.id;
+	}
+	
+	public void setIdFromDataBase() 
+	{
+		BikeDAO bd = new BikeDAO(ProjetConnection.getInstance());
+		this.id = bd.getIdFromDataBase(this);
+	}
 	
 	public double getWeight() 
 	{
@@ -99,6 +111,7 @@ public class Bike
 		setType(c);
 		setWeight(weight);
 		setLength(length);
+		
 	}
 	
 	@Override
