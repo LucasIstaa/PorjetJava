@@ -149,7 +149,7 @@ public class Ride
     	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     	String time = this.getStartDate().format(formatter);
     	
-    	return "Id : " + this.getId() + "   Start place : " + this.startPlace + "   Start Date : " + time + "   Fee : " + this.getFee();
+    	return "Id : " + this.getId() + "   Category : " + this.getCalendar().getCategory().getClass().getSimpleName()+"   Start place : " + this.startPlace + "   Start Date : " + time + "   Fee : " + this.getFee() ;
     
     }
     

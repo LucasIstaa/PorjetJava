@@ -95,4 +95,32 @@ public class BikeDAO extends DAO<Bike> {
 		return false;
 	}
 
+	public int getIdFromDataBase(Bike b) 
+	{
+		String req = "SELECT bike_id from Bike where weight=? and length=? and type=? and person_id=?";
+		
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.setDouble(1, b.getWeight());
+			pst.setDouble(2, b.getLength());
+			pst.setString(3, b.getType());
+			pst.setInt(4, b.getOwner().getId());
+			
+			try(ResultSet rs = pst.executeQuery())
+			{
+				if(rs.next()) 
+				{
+					return rs.getInt("bike_id");
+				}
+				return -1;
+			}
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("Errreur dans getidfromdb bikedao");
+			e.printStackTrace();
+		}
+		return -1;
+	}
+	
 }

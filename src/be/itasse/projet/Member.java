@@ -7,6 +7,7 @@ import be.itasse.projet.DAO.BikeDAO;
 import be.itasse.projet.DAO.MemberDAO;
 import be.itasse.projet.DAO.PersonDAO;
 import be.itasse.projet.DAO.ProjetConnection;
+import be.istasse.projet.*;
 
 public class Member extends Person
 {
@@ -133,6 +134,7 @@ public class Member extends Person
 		{
 			this.addBike(b);
 			b.setOwner(this);
+			b.setIdFromDataBase();
 		}
 		this.setIsManager(false);
 		this.setIsTreasurer(false);

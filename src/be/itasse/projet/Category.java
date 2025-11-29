@@ -14,9 +14,7 @@ public abstract class Category implements Cleanable
 	private Calendar calendar;
 	
 	public Category() 
-	{
-		System.out.println("Category constructor called");
-		Thread.dumpStack();		
+	{	
 		this.calendar = new Calendar();
 	    this.calendar.setCategory(this);
 
