@@ -54,7 +54,7 @@ public class DashboardMember extends JFrame {
         btnManageInscriptions.setBounds(150, 250, 200, 30);
         contentPane.add(btnManageInscriptions);
         
-        JButton btnManageFee = new JButton("Manage Fee");
+        JButton btnManageFee = new JButton("Modify Subscription");
         btnManageFee.setBounds(150, 300, 200, 30);
         contentPane.add(btnManageFee);
         

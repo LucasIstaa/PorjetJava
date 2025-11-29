@@ -15,8 +15,12 @@ public abstract class Category implements Cleanable
 	
 	public Category() 
 	{
+		System.out.println("Category constructor called");
+		Thread.dumpStack();		
 		this.calendar = new Calendar();
 	    this.calendar.setCategory(this);
+
+
 		
 		 if (this instanceof Cross) {
 			 this.num = getDataBaseNum("Cross");
@@ -30,7 +34,7 @@ public abstract class Category implements Cleanable
 		    else if (this instanceof RoadBike) {
 		    	this.num =  getDataBaseNum("RoadBike");
 		    }
-		 
+			this.calendar.getRidesInDataBase();
 	}
 	
 	public int getDataBaseNum(String type) 
