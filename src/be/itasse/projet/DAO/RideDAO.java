@@ -103,6 +103,8 @@ public class RideDAO extends DAO<Ride>{
 	
 	public List<Ride> getRidesByCategory(Calendar cal)
 	{
+		Thread.dumpStack();
+		DeleteRideIfTooLate(cal);
 		String req = "SELECT * from Ride where num=?";
 		List<Ride> rides = new ArrayList<Ride>();
 		LocalDateTime time;
@@ -129,4 +131,19 @@ public class RideDAO extends DAO<Ride>{
 		return null;
 	}
 
+	public void DeleteRideIfTooLate(Calendar cal) 
+	{
+		String req = "DELETE FROM Ride where start_date< Now()";
+		
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.executeUpdate();
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("Erreur dans deleteiftoolate ridedao");
+			e.printStackTrace();
+		}
+	}
+	
 }

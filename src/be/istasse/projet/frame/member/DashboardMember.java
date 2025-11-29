@@ -89,6 +89,14 @@ public class DashboardMember extends JFrame {
         		dispose();
         		
         	}});
+        
+        btnSeeRide.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		SeeUpcomingRideFrame f = new SeeUpcomingRideFrame(user);
+        		f.setVisible(true);
+        		dispose();
+        		
+        	}});
     }
 
     
