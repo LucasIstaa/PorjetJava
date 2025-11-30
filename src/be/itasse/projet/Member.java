@@ -265,4 +265,10 @@ public class Member extends Person
     	}
     }
     
+    public boolean haspayed() 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.HasPayed(this);
+    }
+    
 }

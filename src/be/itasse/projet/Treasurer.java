@@ -34,5 +34,21 @@ public class Treasurer extends Person
     	PersonDAO d = new PersonDAO(ProjetConnection.getInstance());
     	return d.getAllMembers();
     }
+    
+    public List<Member> getAllMembersHasntPayed()
+    {
+    	PersonDAO d = new PersonDAO(ProjetConnection.getInstance());
+    	return d.getAllMembersHasntPayed();
+    }
+    
+    public boolean claimFee(Member m) 
+    {
+    	double fee = 20 + 5 * m.getCategories().size();
+    	if( m.SubstractToBalance(fee)) 
+    	{
+    		return m.haspayed();
+    	}
+    	return false;
+    }
 
 }

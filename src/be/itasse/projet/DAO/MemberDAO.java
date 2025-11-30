@@ -290,6 +290,29 @@ public class MemberDAO extends DAO<Member> {
 		return false;
 	}
 	
+	public boolean HasPayed(Member m) 
+	{
+		String req = "UPDATE Person set haspayed=true where person_id=?";
+		
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.setInt(1, m.getId());
+			
+			int row = pst.executeUpdate();
+			
+			if(row==1) {
+				
+				return true;
+			}
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("erreur dans haspayed memberdao");
+			e.printStackTrace();
+		}
+		return false;
+	}
+	
 	public MemberDAO(Connection conn) 
 	{
 		super(conn);

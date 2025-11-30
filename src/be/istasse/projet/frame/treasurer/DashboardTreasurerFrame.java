@@ -42,18 +42,6 @@ public class DashboardTreasurerFrame extends JFrame {
         JButton btnManageFees = new JButton("Manage Monthly Fees");
         btnManageFees.setBounds(120, 170, 200, 35);
         contentPane.add(btnManageFees);
-
-        JButton btnViewHistory = new JButton("View Payment History");
-        btnViewHistory.setBounds(120, 220, 200, 35);
-        contentPane.add(btnViewHistory);
-
-        btnViewHistory.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent e) {
-        		ViewHistoryFrame f = new ViewHistoryFrame(user);
-        		f.setVisible(true);
-        		dispose();
-        	}
-        	});
         
         btnViewMembers.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {

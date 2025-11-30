@@ -7,9 +7,11 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import be.istasse.projet.frame.LoginFrame;
 import be.itasse.projet.Member;
 
 public class DashboardMember extends JFrame {
@@ -18,6 +20,15 @@ public class DashboardMember extends JFrame {
     private JPanel contentPane;
 
     public DashboardMember(Member user) {
+    	if(user.getBalance()<0 ) 
+        {
+        	JOptionPane.showMessageDialog(null, "Please immediatly contact the treasurer, you owe " + Math.abs(user.getBalance()));
+        	LoginFrame f = new LoginFrame();
+        	f.setVisible(true);
+        	dispose();
+        	return;
+        }
+    	
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 500, 400);
         contentPane = new JPanel();
@@ -57,6 +68,9 @@ public class DashboardMember extends JFrame {
         JButton btnManageFee = new JButton("Modify Subscription");
         btnManageFee.setBounds(150, 300, 200, 30);
         contentPane.add(btnManageFee);
+        
+        
+        
         
         btnAddBike.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {

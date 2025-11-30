@@ -323,6 +323,69 @@ public class PersonDAO extends DAO<Person>{
 
 	    return members;
 	}
+	
+	public List<Member> getAllMembersHasntPayed() {
+	    String req = "SELECT person_id,name,firstname,tel,password,username,balance,inscription_date "
+	               + "FROM Person WHERE is_manager = False AND is_treasurer = False AND haspayed = False";
+
+	    List<Member> members = new ArrayList<>();
+
+	    try (PreparedStatement pst = this.connect.prepareStatement(req)) {
+	        try (ResultSet rs = pst.executeQuery()) {
+	            while (rs.next()) {
+	                int person_id = rs.getInt("person_id");
+	                String name = rs.getString("name");
+	                String firstname = rs.getString("firstname");
+	                String tel = rs.getString("tel");
+	                String pwd = rs.getString("password");
+	                String username = rs.getString("username");
+	                double balance = rs.getDouble("balance");
+	                LocalDate inscription = rs.getDate("inscription_date").toLocalDate();
+
+	                // Récupération des catégories
+	                List<Category> categories = new ArrayList<>();
+	                String req2 = "SELECT num FROM Membre_categorie WHERE person_id=?";
+	                try (PreparedStatement pst2 = this.connect.prepareStatement(req2)) {
+	                    pst2.setInt(1, person_id);
+	                    try (ResultSet rs2 = pst2.executeQuery()) {
+	                        while (rs2.next()) {
+	                            switch (rs2.getInt("num")) {
+	                                case 1: categories.add(new RoadBike()); break;
+	                                case 2: categories.add(new Trial()); break;
+	                                case 3: categories.add(new Cross()); break;
+	                                case 4: categories.add(new Downhill()); break;
+	                            }
+	                        }
+	                    }
+	                }
+
+	                // Récupération des vélos
+	                List<Bike> bikes = new ArrayList<>();
+	                String req3 = "SELECT weight, length, type FROM Bike WHERE person_id=?";
+	                try (PreparedStatement pst3 = this.connect.prepareStatement(req3)) {
+	                    pst3.setInt(1, person_id);
+	                    try (ResultSet rs3 = pst3.executeQuery()) {
+	                        while (rs3.next()) {
+	                            Category ca = getCategoryFromType(rs3.getString("type"));
+	                            bikes.add(new Bike(ca, rs3.getDouble("weight"), rs3.getDouble("length")));
+	                        }
+	                    }
+	                }
+
+	                // Création du membre
+	                Member m = new Member(name, firstname, tel, pwd, username, balance, categories, bikes, inscription);
+	                members.add(m);
+	            }
+	        }
+	        return members;
+	    } catch (SQLException e) {
+	        System.out.println("Erreur dans getAllMembers()");
+	        e.printStackTrace();
+	    }
+
+	    return members;
+	}
+
 
 
 }
