@@ -123,4 +123,42 @@ public class BikeDAO extends DAO<Bike> {
 		return -1;
 	}
 	
+	public Bike getBikeById(int i,Member m) 
+	{
+		String req = "SELECT * from Bike where bike_id=?";
+		Bike b = null;
+		Category ca = null;
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			if(i==0) 
+			{return null;}
+				
+			pst.setInt(1, i);
+			
+			try(ResultSet rs = pst.executeQuery())
+			{
+				if(rs.next()) 
+				{
+					for(Category c : m.getCategories()) 
+					{
+						if(c.getClass().getSimpleName().equals(rs.getString("type")) ) 
+						{
+							ca = c;
+						}
+					}
+					b = new Bike(ca, rs.getDouble("weight"), rs.getDouble("length")); 
+					return b;
+				}
+				return null;
+			}
+			}
+		catch(SQLException e) 
+		{
+			System.out.println("Errreur dans getidfromdb bikedao");
+			e.printStackTrace();
+		}
+		System.out.println("null bike");
+		return null;
+			}
 }
+

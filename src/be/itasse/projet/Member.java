@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 import be.itasse.projet.DAO.BikeDAO;
+import be.itasse.projet.DAO.InscriptionDAO;
 import be.itasse.projet.DAO.MemberDAO;
 import be.itasse.projet.DAO.PersonDAO;
 import be.itasse.projet.DAO.ProjetConnection;
@@ -139,6 +140,7 @@ public class Member extends Person
 		this.setIsManager(false);
 		this.setIsTreasurer(false);
 		this.setInscriptionDate(ti);
+		getInscriptionFromDataBase();
 	}
 	
 	
@@ -153,6 +155,7 @@ public class Member extends Person
 		this.setIsManager(false);
 		this.setIsTreasurer(false);
 		setInscriptionDate(inscriptiondate);
+		getInscriptionFromDataBase();
 	}
 	
 	@Override
@@ -242,6 +245,16 @@ public class Member extends Person
     {
     	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
     	return md.DeleteCategories(l, this.getId());
+    }
+    
+    public void getInscriptionFromDataBase() 
+    {
+    	InscriptionDAO id = new InscriptionDAO(ProjetConnection.getInstance());
+    	List<Inscription> i =id.getInscription(this);
+    	for(Inscription is : i) 
+    	{
+    		this.addInscription(is);
+    	}
     }
     
 }

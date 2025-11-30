@@ -97,6 +97,14 @@ public class DashboardMember extends JFrame {
         		dispose();
         		
         	}});
+        
+        btnManageInscriptions.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		ManageInscriptionFrame f = new ManageInscriptionFrame(user);
+        		f.setVisible(true);
+        		dispose();
+        		
+        	}});
     }
 
     
