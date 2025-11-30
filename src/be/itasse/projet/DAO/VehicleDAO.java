@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 import be.itasse.projet.Member;
 import be.itasse.projet.Vehicle;
@@ -18,30 +19,27 @@ public class VehicleDAO extends DAO<Vehicle>{
 	public boolean create(Vehicle obj) {
 		
 		String req = "INSERT INTO Vehicle(seatnumber,bikenumber,brand) VALUES(?,?,?)";
-		
-		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
-			
-			pst.setInt(1, obj.getSeatNumber());
-			pst.setInt(2, obj.getBikeSpotNumber());
-			pst.setString(3, obj.getBrand());
-			
-			int rows = pst.executeUpdate();
-			
-			if(rows==0) 
-			{
-				System.out.println("Insertion ratée dans create vehicledao");
-				return false;
-			}
-			
-			return true;
-			
-        }
+		try (PreparedStatement pst = this.connect.prepareStatement(req, Statement.RETURN_GENERATED_KEYS)) {
+		    pst.setInt(1, obj.getSeatNumber());
+		    pst.setInt(2, obj.getBikeSpotNumber());
+		    pst.setString(3, obj.getBrand());
+
+		    int rows = pst.executeUpdate();
+		    if (rows > 0) {
+		        try (ResultSet keys = pst.getGeneratedKeys()) {
+		            if (keys.next()) {
+		                obj.setId(keys.getInt(1));
+		            }
+		        }
+		        return true;
+		    }
+		}
 		catch(SQLException e) 
 		{
-			System.out.println("erreur dans delete vehicledao");
+			e.printStackTrace();
 		}
-		
 		return false;
+
 	}
 
 	@Override
@@ -123,8 +121,6 @@ public class VehicleDAO extends DAO<Vehicle>{
 		
 		try (PreparedStatement pst = this.connect.prepareStatement(req)) {
 			
-			System.out.println(obj.getId());
-			System.out.println(obj.getDriver().getId());
 			pst.setInt(1, obj.getId());
 			pst.setInt(2, obj.getDriver().getId());
 			
@@ -139,7 +135,8 @@ public class VehicleDAO extends DAO<Vehicle>{
         }
 		catch(SQLException e) 
 		{
-			System.out.println("erreur dans PersonVehicleIdToNull vehicledao");
+			System.out.println("erreur dans updateperson vehicledao");
+			e.printStackTrace();
 		}
 		return false;
 	} 

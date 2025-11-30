@@ -175,7 +175,7 @@ public class Member extends Person
     @Override
     public String toString() {
     	return "Name : " + this.getName() + " FirstName : " + this.getFirstname() + " Phone : " + this.getTel() +
-				" Id : " + this.getId() + " password : " + this.getPassword() + " username : " + this.getUsername() + " balance :" + this.getBalance()+
+				" balance :" + this.getBalance()+
 				" Inscription date : " + this.getInscriptionDate().toString();
     }
     
@@ -263,6 +263,12 @@ public class Member extends Person
     	{
     		this.addInscription(is);
     	}
+    }
+    
+    public boolean haspayed() 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	return md.HasPayed(this);
     }
     
 }

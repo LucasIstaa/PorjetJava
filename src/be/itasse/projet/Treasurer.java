@@ -1,6 +1,10 @@
 package be.itasse.projet;
 
+import java.util.List;
 import java.util.Objects;
+
+import be.itasse.projet.DAO.PersonDAO;
+import be.itasse.projet.DAO.ProjetConnection;
 
 public class Treasurer extends Person 
 {
@@ -23,6 +27,28 @@ public class Treasurer extends Person
     @Override
     public int hashCode() {
         return Objects.hash(this.getId());
+    }
+    
+    public List<Member> getAllMembers()
+    {
+    	PersonDAO d = new PersonDAO(ProjetConnection.getInstance());
+    	return d.getAllMembers();
+    }
+    
+    public List<Member> getAllMembersHasntPayed()
+    {
+    	PersonDAO d = new PersonDAO(ProjetConnection.getInstance());
+    	return d.getAllMembersHasntPayed();
+    }
+    
+    public boolean claimFee(Member m) 
+    {
+    	double fee = 20 + 5 * m.getCategories().size();
+    	if( m.SubstractToBalance(fee)) 
+    	{
+    		return m.haspayed();
+    	}
+    	return false;
     }
 
 }

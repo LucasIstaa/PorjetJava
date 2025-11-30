@@ -156,7 +156,6 @@ public class Vehicle
 		setBikeSpotNumber(nbikes);
 		driver.setVehicle(this);
 		setBrand(brand);
-		setIdFRomDataBase();
 	}
 	
 	@Override
@@ -190,13 +189,15 @@ public class Vehicle
     	
     }
     
-    public boolean Create(Member m) 
-    {
-    	VehicleDAO vd = new VehicleDAO(ProjetConnection.getInstance());
-    	this.setDriver(m);
-    	boolean ok = vd.create(this);
-    	boolean ok2 = false;
-    	if(ok) {ok2 = vd.updatePerson(this);}
-    	return ok==true && ok2==true;
+    public boolean Create(Member m) {
+        VehicleDAO vd = new VehicleDAO(ProjetConnection.getInstance());
+        this.setDriver(m);
+        boolean ok = vd.create(this);
+        boolean ok2 = false;
+        if(ok) {
+            ok2 = vd.updatePerson(this);
+        }
+        return ok && ok2;
     }
+
 }
