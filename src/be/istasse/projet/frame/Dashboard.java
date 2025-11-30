@@ -5,6 +5,8 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import be.istasse.projet.frame.member.*;
+import be.istasse.projet.frame.treasurer.DashboardTreasurerFrame;
+
 import be.istasse.projet.frame.manager.*;
 import be.itasse.projet.*;
 
@@ -26,7 +28,8 @@ public class Dashboard extends JFrame {
         	DashboardManagerFrame dm = new DashboardManagerFrame((Manager) user);
         	dm.setVisible(true);
         } else if (user instanceof Treasurer) {
-    
+        		DashboardTreasurerFrame f = new DashboardTreasurerFrame((Treasurer)user);
+        		f.setVisible(true);
         }
     }
 
