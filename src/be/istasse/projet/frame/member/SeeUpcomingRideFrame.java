@@ -57,7 +57,8 @@ public class SeeUpcomingRideFrame extends JFrame {
         {
         	
         	for (Ride r : c.getCalendar().getRides()) {
-                model.addElement(r);
+                if(!model.contains(r)) {model.addElement(r);}
+        		
             }
         }
         scrollPane.setViewportView(listRides);

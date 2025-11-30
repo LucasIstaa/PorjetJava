@@ -6,6 +6,7 @@ import javax.swing.border.EmptyBorder;
 
 import be.itasse.projet.Manager;
 import be.itasse.projet.Ride;
+import be.itasse.projet.DAO.ProjetConnection;
 
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -119,6 +120,10 @@ public class ManageCalendarFrame extends JFrame {
                   			model.remove(i);
                   		}       	
                   }
+                  ManageCalendarFrame f = new ManageCalendarFrame(user);
+                  f.setVisible(true);
+                  dispose();
+                  
             }
         });
 

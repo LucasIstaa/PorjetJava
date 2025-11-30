@@ -121,7 +121,7 @@ public class GetInscriptedToFrame extends JFrame {
                 }
                 else 
                 {
-                	JOptionPane.showMessageDialog(null, "An error occured");
+                	JOptionPane.showMessageDialog(null, "An error occured or you are already registered for this ride");
                 }
             }
         });

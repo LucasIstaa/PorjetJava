@@ -120,6 +120,9 @@ public class AddRideFrame extends JFrame {
 
                 if (r.Create()) {
                     JOptionPane.showMessageDialog(null, "Ride added successfully!");
+                    ManageCalendarFrame f = new ManageCalendarFrame(user);
+                    f.setVisible(true);
+                    dispose();
                 } else {
                     JOptionPane.showMessageDialog(null, "An error occurred while adding the ride.");
                 }

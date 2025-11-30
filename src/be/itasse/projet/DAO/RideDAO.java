@@ -12,6 +12,8 @@ import java.util.List;
 
 import be.itasse.projet.Calendar;
 import be.itasse.projet.Category;
+import be.itasse.projet.Inscription;
+import be.itasse.projet.Member;
 import be.itasse.projet.Ride;
 
 public class RideDAO extends DAO<Ride>{
@@ -24,7 +26,7 @@ public class RideDAO extends DAO<Ride>{
 	public boolean create(Ride obj) {
 		String req = "INSERT INTO Ride(start_date,fee,num) VALUES(?,?,?)";
 		
-		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		try(PreparedStatement pst = this.connect.prepareStatement(req, PreparedStatement.RETURN_GENERATED_KEYS))
 		{
 			pst.setTimestamp(1, Timestamp.valueOf(obj.getStartDate()));
 			pst.setDouble(2, obj.getFee());
@@ -34,6 +36,11 @@ public class RideDAO extends DAO<Ride>{
 			
 			if(row==1) 
 			{
+				
+				try (ResultSet keys = pst.getGeneratedKeys()) {
+	                if (keys.next()) {
+	                    obj.setId(keys.getInt(1)); 
+	                }}
 				return true;
 			}
 			return false;
@@ -84,6 +91,7 @@ public class RideDAO extends DAO<Ride>{
 			
 			if(rows==1) 
 			{
+				
 				return true;
 			}
 		}
@@ -143,6 +151,46 @@ public class RideDAO extends DAO<Ride>{
 			System.out.println("Erreur dans deleteiftoolate ridedao");
 			e.printStackTrace();
 		}
+	}
+	
+	public Ride getRideById(int id, Member m) 
+	{
+		String req = "SELECT * from Ride where ride_id=?";
+		Ride r = null;
+		LocalDateTime time;
+		Category ca = null;
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.setInt(1, id);
+			
+			try(ResultSet rs = pst.executeQuery())
+			{
+				
+				
+				if(rs.next()) 
+				{
+					for(Category c : m.getCategories()) 
+					{
+						if(c.getNum() == rs.getInt("num") ) 
+						{
+							ca = c;
+						}
+					}
+					time = rs.getTimestamp("start_date").toLocalDateTime();
+					r = new Ride(time,rs.getDouble("fee"),ca.getCalendar(),rs.getInt("ride_id"));
+				}
+					
+				
+				return r;
+			}
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("Erreur dans getridebyid ridedao");
+			e.printStackTrace();
+		}
+		System.out.println("null ride");
+		return null;
 	}
 	
 }

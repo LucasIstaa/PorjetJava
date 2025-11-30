@@ -2,6 +2,8 @@ package be.itasse.projet;
 
 import java.util.*;
 
+import javax.sound.midi.Track;
+
 import be.itasse.projet.DAO.BikeDAO;
 import be.itasse.projet.DAO.ProjetConnection;
 
@@ -132,7 +134,7 @@ public class Bike
     
     @Override
     public String toString() {
-    
+    	
     	return "Weight : " + this.getWeight() + " Lenght : " + this.getLength() + " Category : " + this.getType();
     }
     
