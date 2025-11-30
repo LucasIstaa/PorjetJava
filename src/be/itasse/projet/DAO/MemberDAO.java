@@ -206,49 +206,6 @@ public class MemberDAO extends DAO<Member> {
 		return -1;
 	}
 	
-	public boolean AddToBalance(Member m,double amount) 
-	{
-		String req = "SELECT balance from Person where person_id=?";
-		double newbalance = 0;
-		
-		try (PreparedStatement pst = this.connect.prepareStatement(req)) 
-        {
-           pst.setInt(1, m.getId());
-
-            try (ResultSet rs = pst.executeQuery()) 
-            {
-            	rs.next();
-                double currentbalance = rs.getInt("balance");
-                newbalance = currentbalance + amount;
-                
-                String req2 = "UPDATE Person set balance=? where person_id=?";
-                
-                try (PreparedStatement pst2 = this.connect.prepareStatement(req2)) 
-                {
-                	pst2.setDouble(1, newbalance);
-                	pst2.setInt(2, m.getId());
-                	
-                	int rows = pst2.executeUpdate();
-                	
-                	if(rows==1) 
-                	{
-                		m.setBalance(newbalance);
-                    	return true;
-                		
-                	}
-                	System.out.println("Erreur dans Memberdao addtobalance rows");
-            		return false;
-                }
-                
-            }
-            
-        }
-       catch(SQLException e) 
-       {
-   		System.out.println("Erreur dans Memberdao addtobalance");
-       }
-		return false;
-	}
 	
 	public boolean DeleteCategories(List<Category> l, int id) 
 	{
@@ -309,9 +266,34 @@ public class MemberDAO extends DAO<Member> {
 	       }
 	}
 	
+	public boolean UpdateBalance(Member m ) 
+	{
+		String req = "UPDATE Person set balance=? where person_id=?";
+		
+		try(PreparedStatement pst = this.connect.prepareStatement(req))
+		{
+			pst.setDouble(1, m.getBalance());
+			pst.setInt(2, m.getId());
+			
+			int row = pst.executeUpdate();
+			
+			if(row==1) {
+				
+				return true;
+			}
+		}
+		catch(SQLException e) 
+		{
+			System.out.println("erreur dans update balance memberdao");
+			e.printStackTrace();
+		}
+		return false;
+	}
+	
 	public MemberDAO(Connection conn) 
 	{
 		super(conn);
 	}
+	
 
 }

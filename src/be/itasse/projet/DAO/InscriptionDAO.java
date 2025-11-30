@@ -145,15 +145,13 @@ public class InscriptionDAO extends DAO<Inscription>{
 	
 	public int getIdFromDataBase(Inscription i) 
 	{
-		String req = "SELECT inscription_id from Inscription where isdriver=? and ispassenger=? and person_id=? and bike_id=? and ride_id=?";
+		String req = "SELECT inscription_id from Inscription where person_id=?and ride_id=?";
 		
 		try(PreparedStatement pst = this.connect.prepareStatement(req))
 		{
-			pst.setBoolean(1, i.getIsDriver());
-			pst.setBoolean(2, i.getIsPassenger());
-			pst.setInt(3, i.getMember().getId());
-			pst.setInt(4, i.getBikeUsed().getId());
-			pst.setInt(5, i.getRide().getId());
+			
+			pst.setInt(1, i.getMember().getId());
+			pst.setInt(2, i.getRide().getId());
 			
 			try(ResultSet rs = pst.executeQuery())
 			{

@@ -232,7 +232,15 @@ public class Member extends Person
     public boolean AddToBalance(double amount) 
     {
     	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
-    	return md.AddToBalance(this, amount);
+    	this.balance = balance+amount;
+    	return md.UpdateBalance(this);
+    }
+    
+    public boolean SubstractToBalance(double amount) 
+    {
+    	MemberDAO md = new MemberDAO(ProjetConnection.getInstance());
+    	this.balance = balance-amount;
+    	return md.UpdateBalance(this);
     }
     
     public boolean addCategoryToDataBase() 

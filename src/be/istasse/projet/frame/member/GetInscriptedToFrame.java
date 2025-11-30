@@ -115,6 +115,7 @@ public class GetInscriptedToFrame extends JFrame {
                 if(ins.Create()) 
                 {
                 	JOptionPane.showMessageDialog(null, "Inscription succesfull");
+                	user.SubstractToBalance(ride.getFee());
                 	SeeUpcomingRideFrame f = new SeeUpcomingRideFrame(user);
                 	f.setVisible(true);
                 	dispose();
