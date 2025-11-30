@@ -84,6 +84,12 @@ public class SeeUpcomingRideFrame extends JFrame {
                 }
                 else 
                 {
+                	if(user.getBalance()<selected.getFee()) 
+                	{
+                		JOptionPane.showMessageDialog(null, "You don t have enough money for this reid");
+                		return;
+                	}
+                	
                 		GetInscriptedToFrame f = new GetInscriptedToFrame(user, selected);
                 		f.setVisible(true);
                 		dispose();
